@@ -364,8 +364,8 @@ export default function Conexao() {
     if (s === 'conectada') {
       return (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-success-soft text-success border border-success">
+            <span className="w-2 h-2 rounded-full bg-success animate-pulse" />
             Conectada
           </span>
           {badgeAppSituacao()}
@@ -375,8 +375,8 @@ export default function Conexao() {
     if (s === 'reconectar') {
       return (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
-            <span className="w-2 h-2 rounded-full bg-amber-500" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-warning-soft text-warning border border-warning">
+            <span className="w-2 h-2 rounded-full bg-warning" />
             Reconectar necessário
           </span>
           {badgeAppSituacao()}
@@ -385,8 +385,8 @@ export default function Conexao() {
     }
     return (
       <div className="flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200">
-          <span className="w-2 h-2 rounded-full bg-slate-400" />
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-muted text-foreground border border-border">
+          <span className="w-2 h-2 rounded-full bg-foreground" />
           Desconectada
         </span>
         {badgeAppSituacao()}
@@ -397,23 +397,23 @@ export default function Conexao() {
   const badgeAppSituacao = () => {
     if (appSituacao === 'publicado') {
       return (
-        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
-          <CheckCircle2 size={13} className="text-emerald-700" />
+        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-success-soft text-success border border-success">
+          <CheckCircle2 size={13} className="text-success" />
           Publicado
         </span>
       )
     }
     if (appSituacao === 'em revisão') {
       return (
-        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 border border-indigo-300">
-          <span className="w-2 h-2 rounded-full bg-indigo-600 animate-pulse" />
+        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-brand-soft text-brand-strong border border-brand">
+          <span className="w-2 h-2 rounded-full bg-brand animate-pulse" />
           Em revisão
         </span>
       )
     }
     return (
-      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
-        <span className="w-2 h-2 rounded-full bg-amber-600" />
+      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-warning-soft text-warning border border-warning">
+        <span className="w-2 h-2 rounded-full bg-warning" />
         Em teste
       </span>
     )
@@ -421,8 +421,8 @@ export default function Conexao() {
 
   if (carregando) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] gap-3 text-slate-500">
-        <Loader2 className="w-8 h-8 animate-spin text-pink-600" />
+      <div className="flex flex-col items-center justify-center min-h-[60vh] gap-3 text-muted-foreground">
+        <Loader2 className="w-8 h-8 animate-spin text-brand-strong" />
         <p className="text-sm font-medium">Carregando dados da conexão com a Meta...</p>
       </div>
     )
@@ -432,11 +432,11 @@ export default function Conexao() {
     <div className="max-w-6xl mx-auto space-y-6 pb-12 animate-fade-in-up">
       {/* Banner de status durante a troca do código */}
       {conectando && (
-        <div className="p-4 bg-pink-50 border border-pink-200 rounded-xl flex items-center gap-3 text-pink-900 shadow-sm animate-pulse">
-          <Loader2 className="w-5 h-5 animate-spin text-pink-600 flex-shrink-0" />
+        <div className="p-4 bg-brand-soft border border-brand rounded-xl flex items-center gap-3 text-brand-strong shadow-sm animate-pulse">
+          <Loader2 className="w-5 h-5 animate-spin text-brand-strong flex-shrink-0" />
           <div>
             <strong className="block text-sm font-bold">Completando conexão...</strong>
-            <p className="text-xs text-pink-700">
+            <p className="text-xs text-brand-strong">
               Trocando o código de autorização único pelo token de longa duração e validando a conta
               do Instagram.
             </p>
@@ -445,16 +445,16 @@ export default function Conexao() {
       )}
 
       {/* Cabeçalho da página */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border pb-5">
         <div>
-          <div className="flex items-center gap-2 text-pink-600 font-semibold text-xs tracking-wider uppercase">
+          <div className="flex items-center gap-2 text-brand-strong font-semibold text-xs tracking-wider uppercase">
             <Instagram size={15} />
             <span>Integração Oficial Meta</span>
           </div>
-          <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
+          <h1 className="text-2xl md:text-3xl font-extrabold text-foreground tracking-tight mt-1">
             Conexão com o Instagram
           </h1>
-          <p className="text-sm text-slate-500 mt-0.5">
+          <p className="text-sm text-muted-foreground mt-0.5">
             Gerencie a integração da conta profissional com a API do Instagram Graph e Meta for
             Developers.
           </p>
@@ -463,32 +463,32 @@ export default function Conexao() {
       </div>
 
       {/* Bloco 1: Cartão da Conta Conectada ou Pronta para Conexão */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+      <div className="bg-white border border-border rounded-2xl p-6 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
             <div
               className={`w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 ${
                 status?.situacao === 'conectada'
-                  ? 'bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white shadow-md'
-                  : 'bg-slate-100 text-slate-400'
+                  ? 'bg-gradient-to-tr from-warning via-destructive to-brand text-white shadow-md'
+                  : 'bg-muted text-muted-foreground'
               }`}
             >
               <Instagram size={28} />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="text-lg font-bold text-foreground">
                   {status?.situacao === 'conectada' && status.conta_usuario
                     ? status.conta_usuario
                     : 'Nenhuma conta conectada'}
                 </h2>
                 {status?.situacao === 'conectada' && (
-                  <span className="text-emerald-600 text-xs font-semibold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1">
+                  <span className="text-success text-xs font-semibold bg-success-soft px-2 py-0.5 rounded-full border border-success flex items-center gap-1">
                     <CheckCircle2 size={12} /> Ativa
                   </span>
                 )}
               </div>
-              <p className="text-sm text-slate-500 mt-0.5">
+              <p className="text-sm text-muted-foreground mt-0.5">
                 {status?.situacao === 'conectada'
                   ? `${status.conta_nome || 'Conta Profissional'} • Conexão realizada em ${
                       formatarData(status.data_conexao) || 'recente'
@@ -496,7 +496,7 @@ export default function Conexao() {
                   : 'A conexão é feita pelo login direto no Instagram, autorizando as permissões da conta profissional.'}
               </p>
               {status?.situacao === 'reconectar' && (
-                <div className="mt-2 text-xs text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-lg flex items-center gap-2">
+                <div className="mt-2 text-xs text-warning bg-warning-soft border border-warning px-3 py-1.5 rounded-lg flex items-center gap-2">
                   <AlertTriangle size={14} className="flex-shrink-0" />
                   <span>
                     O token de acesso expirou ou foi revogado no Instagram. Clique no botão abaixo
@@ -514,7 +514,7 @@ export default function Conexao() {
                 type="button"
                 onClick={handleConectarConta}
                 disabled={conectando || desconectando}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 active:scale-95 transition shadow-sm disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-brand to-destructive hover:from-brand hover:to-destructive active:scale-95 transition shadow-sm disabled:opacity-50"
               >
                 <Instagram size={17} />
                 <span>
@@ -531,7 +531,7 @@ export default function Conexao() {
                   type="button"
                   onClick={handleDesconectar}
                   disabled={desconectando || conectando}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 active:scale-95 transition disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm text-destructive bg-destructive-soft hover:bg-destructive-soft border border-destructive active:scale-95 transition disabled:opacity-50"
                 >
                   {desconectando ? (
                     <Loader2 size={16} className="animate-spin" />
@@ -547,18 +547,18 @@ export default function Conexao() {
       </div>
 
       {/* BLOCO ETAPA 3: Indicador & Controle da Situação do App na Meta */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+      <div className="bg-white border border-border rounded-2xl p-6 shadow-sm">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-border">
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-base font-bold text-slate-900">Situação do Aplicativo na Meta</h2>
+              <h2 className="text-base font-bold text-foreground">Situação do Aplicativo na Meta</h2>
               {badgeAppSituacao()}
             </div>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-muted-foreground mt-1">
               Controle de ciclo de vida do app conforme o painel{' '}
-              <strong className="text-slate-700">Meta for Developers</strong>.
+              <strong className="text-foreground">Meta for Developers</strong>.
               {status?.data_mudanca_situacao && (
-                <span className="ml-1 text-slate-600 font-medium">
+                <span className="ml-1 text-foreground font-medium">
                   Última alteração em: {formatarData(status.data_mudanca_situacao)}.
                 </span>
               )}
@@ -567,8 +567,8 @@ export default function Conexao() {
 
           {/* Controle exclusivo para Administrador */}
           {isAdmin ? (
-            <div className="flex flex-wrap items-center gap-2 bg-slate-50 p-1.5 rounded-xl border border-slate-200">
-              <span className="text-[11px] font-bold text-slate-600 px-2 uppercase tracking-wider">
+            <div className="flex flex-wrap items-center gap-2 bg-muted p-1.5 rounded-xl border border-border">
+              <span className="text-[11px] font-bold text-foreground px-2 uppercase tracking-wider">
                 Alterar situação:
               </span>
               <button
@@ -577,11 +577,11 @@ export default function Conexao() {
                 disabled={alterandoSituacao || appSituacao === 'em teste'}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
                   appSituacao === 'em teste'
-                    ? 'bg-amber-500 text-white shadow-xs'
-                    : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200'
+                    ? 'bg-warning text-white shadow-xs'
+                    : 'bg-white hover:bg-muted text-foreground border border-border'
                 } disabled:opacity-70`}
               >
-                <span className="w-2 h-2 rounded-full bg-amber-300" />
+                <span className="w-2 h-2 rounded-full bg-warning" />
                 Em teste
               </button>
               <button
@@ -590,11 +590,11 @@ export default function Conexao() {
                 disabled={alterandoSituacao || appSituacao === 'em revisão'}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
                   appSituacao === 'em revisão'
-                    ? 'bg-indigo-600 text-white shadow-xs'
-                    : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200'
+                    ? 'bg-brand text-white shadow-xs'
+                    : 'bg-white hover:bg-muted text-foreground border border-border'
                 } disabled:opacity-70`}
               >
-                <span className="w-2 h-2 rounded-full bg-indigo-300" />
+                <span className="w-2 h-2 rounded-full bg-brand" />
                 Em revisão
               </button>
               <button
@@ -603,8 +603,8 @@ export default function Conexao() {
                 disabled={alterandoSituacao || appSituacao === 'publicado'}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
                   appSituacao === 'publicado'
-                    ? 'bg-emerald-600 text-white shadow-xs'
-                    : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200'
+                    ? 'bg-success text-white shadow-xs'
+                    : 'bg-white hover:bg-muted text-foreground border border-border'
                 } disabled:opacity-70`}
               >
                 <CheckCircle2 size={13} />
@@ -612,8 +612,8 @@ export default function Conexao() {
               </button>
             </div>
           ) : (
-            <div className="text-xs text-slate-500 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 flex items-center gap-1.5">
-              <Lock size={12} className="text-slate-400" />
+            <div className="text-xs text-muted-foreground bg-muted px-3 py-1.5 rounded-lg border border-border flex items-center gap-1.5">
+              <Lock size={12} className="text-muted-foreground" />
               <span>Apenas administradores alteram a situação do app</span>
             </div>
           )}
@@ -624,19 +624,19 @@ export default function Conexao() {
           <div
             className={`p-3 rounded-xl border transition ${
               appSituacao === 'em teste'
-                ? 'bg-amber-50/80 border-amber-300 ring-2 ring-amber-200'
-                : 'bg-slate-50 border-slate-200 text-slate-500 opacity-75'
+                ? 'bg-warning-soft/80 border-warning ring-2 ring-warning'
+                : 'bg-muted border-border text-muted-foreground opacity-75'
             }`}
           >
-            <div className="font-bold text-slate-900 flex items-center justify-between mb-1">
+            <div className="font-bold text-foreground flex items-center justify-between mb-1">
               <span>1. Em teste</span>
               {appSituacao === 'em teste' && (
-                <span className="text-[10px] bg-amber-200 text-amber-900 px-1.5 py-0.5 rounded font-bold">
+                <span className="text-[10px] bg-warning-soft text-warning px-1.5 py-0.5 rounded font-bold">
                   Atual
                 </span>
               )}
             </div>
-            <p className="text-slate-600 leading-relaxed text-[11px]">
+            <p className="text-foreground leading-relaxed text-[11px]">
               Modo de desenvolvimento. Apenas contas registradas com papel no app (administradores,
               desenvolvedores e testadores na Meta) conseguem enviar e receber mensagens.
             </p>
@@ -645,19 +645,19 @@ export default function Conexao() {
           <div
             className={`p-3 rounded-xl border transition ${
               appSituacao === 'em revisão'
-                ? 'bg-indigo-50/80 border-indigo-300 ring-2 ring-indigo-200'
-                : 'bg-slate-50 border-slate-200 text-slate-500 opacity-75'
+                ? 'bg-brand-soft/80 border-brand ring-2 ring-brand'
+                : 'bg-muted border-border text-muted-foreground opacity-75'
             }`}
           >
-            <div className="font-bold text-slate-900 flex items-center justify-between mb-1">
+            <div className="font-bold text-foreground flex items-center justify-between mb-1">
               <span>2. Em revisão</span>
               {appSituacao === 'em revisão' && (
-                <span className="text-[10px] bg-indigo-200 text-indigo-900 px-1.5 py-0.5 rounded font-bold">
+                <span className="text-[10px] bg-brand-soft text-brand-strong px-1.5 py-0.5 rounded font-bold">
                   Atual
                 </span>
               )}
             </div>
-            <p className="text-slate-600 leading-relaxed text-[11px]">
+            <p className="text-foreground leading-relaxed text-[11px]">
               O app foi submetido para análise da equipe da Meta com as permissões de mensagens.
               Enquanto aguarda aprovação, continua restrito a contas com papel.
             </p>
@@ -666,19 +666,19 @@ export default function Conexao() {
           <div
             className={`p-3 rounded-xl border transition ${
               appSituacao === 'publicado'
-                ? 'bg-emerald-50/80 border-emerald-300 ring-2 ring-emerald-200'
-                : 'bg-slate-50 border-slate-200 text-slate-500 opacity-75'
+                ? 'bg-success-soft/80 border-success ring-2 ring-success'
+                : 'bg-muted border-border text-muted-foreground opacity-75'
             }`}
           >
-            <div className="font-bold text-slate-900 flex items-center justify-between mb-1">
+            <div className="font-bold text-foreground flex items-center justify-between mb-1">
               <span>3. Publicado (Live)</span>
               {appSituacao === 'publicado' && (
-                <span className="text-[10px] bg-emerald-200 text-emerald-900 px-1.5 py-0.5 rounded font-bold">
+                <span className="text-[10px] bg-success-soft text-success px-1.5 py-0.5 rounded font-bold">
                   Atual
                 </span>
               )}
             </div>
-            <p className="text-slate-600 leading-relaxed text-[11px]">
+            <p className="text-foreground leading-relaxed text-[11px]">
               Aprovado pela Meta e ativo publicamente. Qualquer cliente ou seguidor do Instagram
               pode enviar mensagens para a conta e ser atendido pela central.
             </p>
@@ -690,22 +690,22 @@ export default function Conexao() {
           BLOCO ETAPA 6: CONFIGURAÇÃO DO COPILOTO COM IA (TOM DE VOZ & INSTRUÇÕES)
           (Acessível apenas a administradores para edição; atendentes veem modo leitura)
           ===================================================================== */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+      <div className="bg-white border border-border rounded-2xl p-6 shadow-sm">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-border">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-pink-600 text-white flex items-center justify-center shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand to-brand text-white flex items-center justify-center shadow-xs">
               <Bot size={22} />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-bold text-slate-900">
+                <h2 className="text-base font-bold text-foreground">
                   Configuração do Copiloto de IA
                 </h2>
-                <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 border border-purple-200">
+                <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-brand-soft text-brand-strong border border-brand">
                   Agente Nativo TESS IA
                 </span>
               </div>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-muted-foreground mt-0.5">
                 Defina as diretrizes que a IA segue ao resumir conversas e sugerir rascunhos de
                 resposta.
               </p>
@@ -713,9 +713,9 @@ export default function Conexao() {
           </div>
 
           {configIaInfo.updated && (
-            <div className="text-[11px] text-slate-400 self-start md:self-auto">
+            <div className="text-[11px] text-muted-foreground self-start md:self-auto">
               Última atualização por{' '}
-              <strong className="text-slate-600">{configIaInfo.autor || 'Admin'}</strong> em{' '}
+              <strong className="text-foreground">{configIaInfo.autor || 'Admin'}</strong> em{' '}
               {formatarData(configIaInfo.updated)}
             </div>
           )}
@@ -724,24 +724,24 @@ export default function Conexao() {
         {isAdmin ? (
           <form onSubmit={handleSalvarConfigIa} className="mt-5 space-y-4">
             <div>
-              <label className="block text-xs font-bold text-slate-800 mb-1">
-                Tom de voz da marca <span className="text-pink-600">*</span>
+              <label className="block text-xs font-bold text-foreground mb-1">
+                Tom de voz da marca <span className="text-brand-strong">*</span>
               </label>
               <input
                 type="text"
                 value={tomDeVoz}
                 onChange={(e) => setTomDeVoz(e.target.value)}
                 placeholder='Ex.: "simpático e direto, tratando de você"'
-                className="w-full text-xs px-3 py-2.5 border border-slate-200 rounded-xl outline-none focus:border-pink-600 focus:ring-2 focus:ring-pink-100 text-slate-800 bg-white"
+                className="w-full text-xs px-3 py-2.5 border border-border rounded-xl outline-none focus:border-brand focus:ring-2 focus:ring-brand text-foreground bg-white"
                 required
               />
-              <p className="text-[11px] text-slate-500 mt-1">
+              <p className="text-[11px] text-muted-foreground mt-1">
                 Orienta o estilo de redação das respostas sugeridas para os clientes no Direct.
               </p>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-800 mb-1">
+              <label className="block text-xs font-bold text-foreground mb-1">
                 Instruções fixas da marca (guardrails)
               </label>
               <textarea
@@ -749,22 +749,22 @@ export default function Conexao() {
                 value={instrucoesFixas}
                 onChange={(e) => setInstrucoesFixas(e.target.value)}
                 placeholder='Ex.: "nunca prometa prazo de entrega; sempre confirme o endereço antes de fechar; mencione a política de troca de 30 dias"'
-                className="w-full text-xs p-3 border border-slate-200 rounded-xl outline-none focus:border-pink-600 focus:ring-2 focus:ring-pink-100 text-slate-800 resize-none bg-white"
+                className="w-full text-xs p-3 border border-border rounded-xl outline-none focus:border-brand focus:ring-2 focus:ring-brand text-foreground resize-none bg-white"
               />
-              <p className="text-[11px] text-slate-500 mt-1">
+              <p className="text-[11px] text-muted-foreground mt-1">
                 Regras inegociáveis injetadas no prompt do agente a cada solicitação.
               </p>
             </div>
 
             <div className="flex items-center justify-between pt-2">
-              <span className="text-[11px] text-slate-400 flex items-center gap-1">
+              <span className="text-[11px] text-muted-foreground flex items-center gap-1">
                 <Lock size={12} /> Somente administradores podem alterar o tom e instruções da
                 marca.
               </span>
               <button
                 type="submit"
                 disabled={salvandoConfigIa}
-                className="inline-flex items-center gap-2 px-5 py-2 rounded-xl font-bold text-xs text-white bg-slate-900 hover:bg-slate-800 active:scale-95 transition shadow-xs disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-xl font-bold text-xs text-white bg-foreground hover:bg-foreground active:scale-95 transition shadow-xs disabled:opacity-50"
               >
                 {salvandoConfigIa ? (
                   <Loader2 size={14} className="animate-spin" />
@@ -776,26 +776,26 @@ export default function Conexao() {
             </div>
           </form>
         ) : (
-          <div className="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs">
+          <div className="mt-4 p-4 rounded-xl bg-muted border border-border space-y-3 text-xs">
             <div>
-              <span className="font-bold text-slate-700 block text-[11px] uppercase tracking-wide">
+              <span className="font-bold text-foreground block text-[11px] uppercase tracking-wide">
                 Tom de voz configurado:
               </span>
-              <p className="text-slate-900 font-medium mt-0.5 italic">
+              <p className="text-foreground font-medium mt-0.5 italic">
                 "{tomDeVoz || 'simpático e direto, tratando de você'}"
               </p>
             </div>
             {instrucoesFixas && (
               <div>
-                <span className="font-bold text-slate-700 block text-[11px] uppercase tracking-wide">
+                <span className="font-bold text-foreground block text-[11px] uppercase tracking-wide">
                   Instruções fixas ativas:
                 </span>
-                <p className="text-slate-600 mt-0.5 leading-relaxed whitespace-pre-wrap">
+                <p className="text-foreground mt-0.5 leading-relaxed whitespace-pre-wrap">
                   {instrucoesFixas}
                 </p>
               </div>
             )}
-            <p className="text-[11px] text-slate-400 pt-2 border-t border-slate-200 flex items-center gap-1">
+            <p className="text-[11px] text-muted-foreground pt-2 border-t border-border flex items-center gap-1">
               <Lock size={12} />
               Apenas administradores podem editar o tom de voz e instruções da marca.
             </p>
@@ -804,142 +804,142 @@ export default function Conexao() {
       </div>
 
       {/* BLOCO ETAPA 3: REGRAS E LIMITES OFICIAIS DA META (Visível para Admin e Atendente — Somente Leitura) */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+      <div className="bg-white border border-border rounded-2xl p-6 shadow-sm">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4 pb-3 border-b border-border">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-pink-100 text-pink-700 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-brand-soft text-brand-strong flex items-center justify-center">
               <Shield size={18} />
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-base font-bold text-foreground">
                 Regras Oficiais e Limites Vigentes da Meta
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-muted-foreground">
                 Parâmetros oficiais que regem a troca de mensagens na API do Instagram (não
                 editáveis).
               </p>
             </div>
           </div>
-          <span className="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md self-start md:self-auto border border-slate-200">
+          <span className="text-[11px] font-semibold text-muted-foreground bg-muted px-2.5 py-1 rounded-md self-start md:self-auto border border-border">
             {REGRAS_OFICIAIS_META.fonte_oficial}
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
           {/* Card 1: Janela Padrão de 24 horas */}
-          <div className="p-4 rounded-xl bg-slate-50/80 border border-slate-200 flex flex-col justify-between">
+          <div className="p-4 rounded-xl bg-muted/80 border border-border flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="font-bold text-slate-900 flex items-center gap-1.5">
-                  <Calendar size={14} className="text-pink-600" />
+                <span className="font-bold text-foreground flex items-center gap-1.5">
+                  <Calendar size={14} className="text-brand-strong" />
                   Janela de Resposta Padrão
                 </span>
-                <span className="text-[10px] font-extrabold text-pink-700 bg-pink-50 border border-pink-200 px-2 py-0.5 rounded">
+                <span className="text-[10px] font-extrabold text-brand-strong bg-brand-soft border border-brand px-2 py-0.5 rounded">
                   24 horas
                 </span>
               </div>
-              <p className="text-slate-600 leading-relaxed text-[11.5px]">
+              <p className="text-foreground leading-relaxed text-[11.5px]">
                 {REGRAS_OFICIAIS_META.janela_padrao_descricao}
               </p>
             </div>
-            <div className="mt-3 pt-2 border-t border-slate-200/60 text-[10.5px] text-slate-500">
+            <div className="mt-3 pt-2 border-t border-border/60 text-[10.5px] text-muted-foreground">
               Fora desta janela, novas mensagens são bloqueadas pela Meta.
             </div>
           </div>
 
           {/* Card 2: Janela Human Agent */}
-          <div className="p-4 rounded-xl bg-slate-50/80 border border-slate-200 flex flex-col justify-between">
+          <div className="p-4 rounded-xl bg-muted/80 border border-border flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="font-bold text-slate-900 flex items-center gap-1.5">
-                  <User size={14} className="text-indigo-600" />
+                <span className="font-bold text-foreground flex items-center gap-1.5">
+                  <User size={14} className="text-brand-strong" />
                   Janela Human Agent
                 </span>
-                <span className="text-[10px] font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded">
+                <span className="text-[10px] font-extrabold text-brand-strong bg-brand-soft border border-brand px-2 py-0.5 rounded">
                   7 dias
                 </span>
               </div>
-              <p className="text-slate-600 leading-relaxed text-[11.5px]">
+              <p className="text-foreground leading-relaxed text-[11.5px]">
                 {REGRAS_OFICIAIS_META.janela_human_agent_descricao}
               </p>
             </div>
-            <div className="mt-3 pt-2 border-t border-slate-200/60 text-[10.5px] text-slate-500">
-              Tag específica: <code className="font-mono text-indigo-700">human_agent</code>.
+            <div className="mt-3 pt-2 border-t border-border/60 text-[10.5px] text-muted-foreground">
+              Tag específica: <code className="font-mono text-brand-strong">human_agent</code>.
             </div>
           </div>
 
           {/* Card 3: Iniciativa da Conversa */}
-          <div className="p-4 rounded-xl bg-slate-50/80 border border-slate-200 flex flex-col justify-between">
+          <div className="p-4 rounded-xl bg-muted/80 border border-border flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="font-bold text-slate-900 flex items-center gap-1.5">
-                  <ArrowRight size={14} className="text-amber-600" />
+                <span className="font-bold text-foreground flex items-center gap-1.5">
+                  <ArrowRight size={14} className="text-warning" />
                   Iniciativa da Conversa
                 </span>
-                <span className="text-[10px] font-extrabold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">
+                <span className="text-[10px] font-extrabold text-warning bg-warning-soft border border-warning px-2 py-0.5 rounded">
                   Cliente primeiro
                 </span>
               </div>
-              <p className="text-slate-600 leading-relaxed text-[11.5px]">
+              <p className="text-foreground leading-relaxed text-[11.5px]">
                 {REGRAS_OFICIAIS_META.iniciativa_conversa_descricao}
               </p>
             </div>
-            <div className="mt-3 pt-2 border-t border-slate-200/60 text-[10.5px] text-slate-500">
+            <div className="mt-3 pt-2 border-t border-border/60 text-[10.5px] text-muted-foreground">
               O botão de resposta só é liberado mediante mensagem recebida.
             </div>
           </div>
 
           {/* Card 4: Limites de Envio (Rate Limits) */}
-          <div className="p-4 rounded-xl bg-slate-50/80 border border-slate-200 flex flex-col justify-between">
+          <div className="p-4 rounded-xl bg-muted/80 border border-border flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="font-bold text-slate-900 flex items-center gap-1.5">
-                  <Layers size={14} className="text-emerald-600" />
+                <span className="font-bold text-foreground flex items-center gap-1.5">
+                  <Layers size={14} className="text-success" />
                   Limites de Envio (Rate Limits)
                 </span>
-                <span className="text-[10px] font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
+                <span className="text-[10px] font-extrabold text-success bg-success-soft border border-success px-2 py-0.5 rounded">
                   100 req/s
                 </span>
               </div>
-              <p className="text-slate-600 leading-relaxed text-[11.5px]">
+              <p className="text-foreground leading-relaxed text-[11.5px]">
                 {REGRAS_OFICIAIS_META.limites_envio.descricao}
               </p>
             </div>
-            <div className="mt-3 pt-2 border-t border-slate-200/60 text-[10.5px] text-slate-500">
+            <div className="mt-3 pt-2 border-t border-border/60 text-[10.5px] text-muted-foreground">
               Por conta profissional conectada.
             </div>
           </div>
 
           {/* Card 5: Tamanho do Texto */}
-          <div className="p-4 rounded-xl bg-slate-50/80 border border-slate-200 flex flex-col justify-between">
+          <div className="p-4 rounded-xl bg-muted/80 border border-border flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="font-bold text-slate-900 flex items-center gap-1.5">
-                  <Info size={14} className="text-sky-600" />
+                <span className="font-bold text-foreground flex items-center gap-1.5">
+                  <Info size={14} className="text-info" />
                   Tamanho Máximo do Texto
                 </span>
-                <span className="text-[10px] font-extrabold text-sky-800 bg-sky-50 border border-sky-200 px-2 py-0.5 rounded">
+                <span className="text-[10px] font-extrabold text-info bg-info-soft border border-info px-2 py-0.5 rounded">
                   1.000 bytes
                 </span>
               </div>
-              <p className="text-slate-600 leading-relaxed text-[11.5px]">
+              <p className="text-foreground leading-relaxed text-[11.5px]">
                 {REGRAS_OFICIAIS_META.tamanho_maximo_texto_descricao}
               </p>
             </div>
-            <div className="mt-3 pt-2 border-t border-slate-200/60 text-[10.5px] text-slate-500">
+            <div className="mt-3 pt-2 border-t border-border/60 text-[10.5px] text-muted-foreground">
               Textos acima de 1.000 bytes são automaticamente rejeitados.
             </div>
           </div>
 
           {/* Card 6: Permissões Exigidas */}
-          <div className="p-4 rounded-xl bg-slate-50/80 border border-slate-200 flex flex-col justify-between">
+          <div className="p-4 rounded-xl bg-muted/80 border border-border flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="font-bold text-slate-900 flex items-center gap-1.5">
-                  <CheckCircle2 size={14} className="text-purple-600" />
+                <span className="font-bold text-foreground flex items-center gap-1.5">
+                  <CheckCircle2 size={14} className="text-brand-strong" />
                   Permissões Obrigatórias
                 </span>
-                <span className="text-[10px] font-extrabold text-purple-800 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded">
+                <span className="text-[10px] font-extrabold text-brand-strong bg-brand-soft border border-brand px-2 py-0.5 rounded">
                   2 escopos
                 </span>
               </div>
@@ -947,17 +947,17 @@ export default function Conexao() {
                 {REGRAS_OFICIAIS_META.permissoes_exigidas.map((perm) => (
                   <div
                     key={perm}
-                    className="font-mono text-[11px] bg-purple-50 text-purple-900 px-2 py-0.5 rounded border border-purple-200 inline-block mr-1"
+                    className="font-mono text-[11px] bg-brand-soft text-brand-strong px-2 py-0.5 rounded border border-brand inline-block mr-1"
                   >
                     {perm}
                   </div>
                 ))}
               </div>
-              <p className="text-slate-600 leading-relaxed text-[11px]">
+              <p className="text-foreground leading-relaxed text-[11px]">
                 {REGRAS_OFICIAIS_META.permissoes_descricao}
               </p>
             </div>
-            <div className="mt-3 pt-2 border-t border-slate-200/60 text-[10.5px] text-slate-500">
+            <div className="mt-3 pt-2 border-t border-border/60 text-[10.5px] text-muted-foreground">
               Exigidas na análise de verificação do app na Meta.
             </div>
           </div>
@@ -966,12 +966,12 @@ export default function Conexao() {
 
       {/* Visão para Atendentes (não-admin) */}
       {!isAdmin && (
-        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-slate-700">
-          <div className="flex items-center gap-2 text-slate-900 font-bold mb-2">
-            <Shield size={18} className="text-pink-600" />
+        <div className="bg-muted border border-border rounded-2xl p-6 text-foreground">
+          <div className="flex items-center gap-2 text-foreground font-bold mb-2">
+            <Shield size={18} className="text-brand-strong" />
             <h3>Acesso de Atendimento</h3>
           </div>
-          <p className="text-sm text-slate-600 leading-relaxed">
+          <p className="text-sm text-foreground leading-relaxed">
             Você tem permissão para visualizar o status da conexão com o Instagram, a situação do
             app ({appSituacao}) e as regras vigentes da Meta. Os parâmetros de desenvolvedor da
             Meta, credenciais e chaves de segurança são restritos aos administradores do sistema.
@@ -983,16 +983,16 @@ export default function Conexao() {
       {isAdmin && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* BLOCO: Configuração para a Meta (O que o projeto GERA para colar lá) */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+          <div className="bg-white border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-pink-100 text-pink-700 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-lg bg-brand-soft text-brand-strong flex items-center justify-center">
                     <Sparkles size={18} />
                   </div>
                   <div>
-                    <h2 className="text-base font-bold text-slate-900">Configuração para a Meta</h2>
-                    <p className="text-xs text-slate-500">
+                    <h2 className="text-base font-bold text-foreground">Configuração para a Meta</h2>
+                    <p className="text-xs text-muted-foreground">
                       Copie estes valores e cole no Painel de Desenvolvedores da Meta.
                     </p>
                   </div>
@@ -1001,36 +1001,36 @@ export default function Conexao() {
 
               <div className="space-y-4">
                 {/* Item 1: URL de callback do webhook */}
-                <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                <div className="p-3.5 bg-muted rounded-xl border border-border">
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                      <LinkIcon size={13} className="text-pink-600" />
+                    <label className="text-xs font-bold text-foreground flex items-center gap-1.5">
+                      <LinkIcon size={13} className="text-brand-strong" />
                       URL de callback do webhook
                     </label>
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500 bg-slate-200/60 px-2 py-0.5 rounded">
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground bg-muted/60 px-2 py-0.5 rounded">
                       GET + POST
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <code className="text-xs font-mono text-slate-800 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 flex-1 overflow-x-auto select-all">
+                    <code className="text-xs font-mono text-foreground bg-white border border-border rounded-lg px-2.5 py-1.5 flex-1 overflow-x-auto select-all">
                       {webhookCallbackUrl}
                     </code>
                     <button
                       type="button"
                       onClick={() => copiarTexto(webhookCallbackUrl, 'webhook')}
-                      className="px-2.5 py-1.5 bg-white hover:bg-slate-100 border border-slate-200 rounded-lg text-slate-700 text-xs font-semibold flex items-center gap-1 transition"
+                      className="px-2.5 py-1.5 bg-white hover:bg-muted border border-border rounded-lg text-foreground text-xs font-semibold flex items-center gap-1 transition"
                       title="Copiar URL"
                     >
                       {copiadoCampo === 'webhook' ? (
-                        <Check size={14} className="text-emerald-600" />
+                        <Check size={14} className="text-success" />
                       ) : (
                         <Copy size={14} />
                       )}
                       <span>{copiadoCampo === 'webhook' ? 'Copiado' : 'Copiar'}</span>
                     </button>
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-1.5 flex items-start gap-1">
-                    <Info size={13} className="text-pink-500 flex-shrink-0 mt-0.5" />
+                  <p className="text-[11px] text-muted-foreground mt-1.5 flex items-start gap-1">
+                    <Info size={13} className="text-brand-strong flex-shrink-0 mt-0.5" />
                     <span>
                       Cole em: <strong>Painel Meta → Instagram → Webhooks → Configurar</strong> no
                       campo <em>URL de retorno de chamada</em>.
@@ -1039,36 +1039,36 @@ export default function Conexao() {
                 </div>
 
                 {/* Item 2: Verify token */}
-                <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                <div className="p-3.5 bg-muted rounded-xl border border-border">
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                      <Key size={13} className="text-pink-600" />
+                    <label className="text-xs font-bold text-foreground flex items-center gap-1.5">
+                      <Key size={13} className="text-brand-strong" />
                       Verify token (código de verificação)
                     </label>
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-success bg-success-soft px-2 py-0.5 rounded">
                       Gerado pelo projeto
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <code className="text-xs font-mono text-slate-800 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 flex-1 overflow-x-auto select-all">
+                    <code className="text-xs font-mono text-foreground bg-white border border-border rounded-lg px-2.5 py-1.5 flex-1 overflow-x-auto select-all">
                       {status?.verify_token || 'Token não gerado'}
                     </code>
                     <button
                       type="button"
                       onClick={() => copiarTexto(status?.verify_token || '', 'verify_token')}
-                      className="px-2.5 py-1.5 bg-white hover:bg-slate-100 border border-slate-200 rounded-lg text-slate-700 text-xs font-semibold flex items-center gap-1 transition"
+                      className="px-2.5 py-1.5 bg-white hover:bg-muted border border-border rounded-lg text-foreground text-xs font-semibold flex items-center gap-1 transition"
                       title="Copiar token"
                     >
                       {copiadoCampo === 'verify_token' ? (
-                        <Check size={14} className="text-emerald-600" />
+                        <Check size={14} className="text-success" />
                       ) : (
                         <Copy size={14} />
                       )}
                       <span>{copiadoCampo === 'verify_token' ? 'Copiado' : 'Copiar'}</span>
                     </button>
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-1.5 flex items-start gap-1">
-                    <Info size={13} className="text-pink-500 flex-shrink-0 mt-0.5" />
+                  <p className="text-[11px] text-muted-foreground mt-1.5 flex items-start gap-1">
+                    <Info size={13} className="text-brand-strong flex-shrink-0 mt-0.5" />
                     <span>
                       Cole em: <strong>Painel Meta → Instagram → Webhooks</strong> no campo{' '}
                       <em>Token de verificação</em> ao salvar o webhook.
@@ -1077,36 +1077,36 @@ export default function Conexao() {
                 </div>
 
                 {/* Item 3: URL de redirecionamento OAuth */}
-                <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                <div className="p-3.5 bg-muted rounded-xl border border-border">
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                      <ExternalLink size={13} className="text-pink-600" />
+                    <label className="text-xs font-bold text-foreground flex items-center gap-1.5">
+                      <ExternalLink size={13} className="text-brand-strong" />
                       URL de redirecionamento OAuth
                     </label>
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500 bg-slate-200/60 px-2 py-0.5 rounded">
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground bg-muted/60 px-2 py-0.5 rounded">
                       OAuth 2.0
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <code className="text-xs font-mono text-slate-800 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 flex-1 overflow-x-auto select-all">
+                    <code className="text-xs font-mono text-foreground bg-white border border-border rounded-lg px-2.5 py-1.5 flex-1 overflow-x-auto select-all">
                       {redirectUri}
                     </code>
                     <button
                       type="button"
                       onClick={() => copiarTexto(redirectUri, 'redirect_uri')}
-                      className="px-2.5 py-1.5 bg-white hover:bg-slate-100 border border-slate-200 rounded-lg text-slate-700 text-xs font-semibold flex items-center gap-1 transition"
+                      className="px-2.5 py-1.5 bg-white hover:bg-muted border border-border rounded-lg text-foreground text-xs font-semibold flex items-center gap-1 transition"
                       title="Copiar URL de redirecionamento"
                     >
                       {copiadoCampo === 'redirect_uri' ? (
-                        <Check size={14} className="text-emerald-600" />
+                        <Check size={14} className="text-success" />
                       ) : (
                         <Copy size={14} />
                       )}
                       <span>{copiadoCampo === 'redirect_uri' ? 'Copiado' : 'Copiar'}</span>
                     </button>
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-1.5 flex items-start gap-1">
-                    <Info size={13} className="text-pink-500 flex-shrink-0 mt-0.5" />
+                  <p className="text-[11px] text-muted-foreground mt-1.5 flex items-start gap-1">
+                    <Info size={13} className="text-brand-strong flex-shrink-0 mt-0.5" />
                     <span>
                       Cole em:{' '}
                       <strong>
@@ -1120,8 +1120,8 @@ export default function Conexao() {
               </div>
             </div>
 
-            <div className="mt-5 p-3 rounded-xl bg-amber-50/70 border border-amber-200/70 text-[11px] text-amber-900 flex items-start gap-2">
-              <ShieldAlert size={16} className="text-amber-600 flex-shrink-0 mt-0.5" />
+            <div className="mt-5 p-3 rounded-xl bg-warning-soft/70 border border-warning/70 text-[11px] text-warning flex items-start gap-2">
+              <ShieldAlert size={16} className="text-warning flex-shrink-0 mt-0.5" />
               <span>
                 <strong>Regra de segurança:</strong> A Meta fará um teste de verificação chamando a
                 URL de callback com o <em>hub.verify_token</em> configurado. O backend responde com
@@ -1131,14 +1131,14 @@ export default function Conexao() {
           </div>
 
           {/* BLOCO: Dados do App (O que VEM da Meta para cá + URL de Login) */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+          <div className="bg-white border border-border rounded-2xl p-6 shadow-sm">
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-brand-soft text-brand-strong flex items-center justify-center">
                 <Layers size={18} />
               </div>
               <div>
-                <h2 className="text-base font-bold text-slate-900">Dados do App na Meta</h2>
-                <p className="text-xs text-slate-500">
+                <h2 className="text-base font-bold text-foreground">Dados do App na Meta</h2>
+                <p className="text-xs text-muted-foreground">
                   Preencha as informações obtidas no painel de desenvolvedores.
                 </p>
               </div>
@@ -1146,7 +1146,7 @@ export default function Conexao() {
 
             <form onSubmit={handleSalvarConfig} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-foreground mb-1">
                   Nome do App na Meta
                 </label>
                 <input
@@ -1154,12 +1154,12 @@ export default function Conexao() {
                   value={appNome}
                   onChange={(e) => setAppNome(e.target.value)}
                   placeholder="Ex.: Central Atendimento Dev"
-                  className="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg outline-none focus:border-pink-600 focus:ring-2 focus:ring-pink-100"
+                  className="w-full text-xs px-3 py-2 border border-border rounded-lg outline-none focus:border-brand focus:ring-2 focus:ring-brand"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-foreground mb-1">
                   Identificador do App (App ID)
                 </label>
                 <input
@@ -1167,17 +1167,17 @@ export default function Conexao() {
                   value={appId}
                   onChange={(e) => setAppId(e.target.value)}
                   placeholder="Ex.: 123456789012345"
-                  className="w-full text-xs font-mono px-3 py-2 border border-slate-200 rounded-lg outline-none focus:border-pink-600 focus:ring-2 focus:ring-pink-100"
+                  className="w-full text-xs font-mono px-3 py-2 border border-border rounded-lg outline-none focus:border-brand focus:ring-2 focus:ring-brand"
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
-                    <Lock size={12} className="text-slate-500" /> Chave Secreta do App (App Secret)
+                  <label className="text-xs font-bold text-foreground flex items-center gap-1">
+                    <Lock size={12} className="text-muted-foreground" /> Chave Secreta do App (App Secret)
                   </label>
                   {status?.tem_app_secret && (
-                    <span className="text-[10px] text-emerald-600 font-semibold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    <span className="text-[10px] text-success font-semibold bg-success-soft px-2 py-0.5 rounded border border-success">
                       Salvo ({status.app_secret_mascarado})
                     </span>
                   )}
@@ -1191,15 +1191,15 @@ export default function Conexao() {
                       ? 'Deixe em branco para manter a chave atual ou digite nova'
                       : 'Cole a chave secreta gerada no painel da Meta'
                   }
-                  className="w-full text-xs font-mono px-3 py-2 border border-slate-200 rounded-lg outline-none focus:border-pink-600 focus:ring-2 focus:ring-pink-100"
+                  className="w-full text-xs font-mono px-3 py-2 border border-border rounded-lg outline-none focus:border-brand focus:ring-2 focus:ring-brand"
                 />
-                <p className="text-[11px] text-slate-400 mt-1">
+                <p className="text-[11px] text-muted-foreground mt-1">
                   Por segurança, chaves secretas nunca são reexibidas completas após salvas.
                 </p>
               </div>
 
-              <div className="pt-2 border-t border-slate-100">
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+              <div className="pt-2 border-t border-border">
+                <label className="block text-xs font-bold text-foreground mb-1">
                   URL de login do Instagram (Autorização OAuth)
                 </label>
                 <textarea
@@ -1207,9 +1207,9 @@ export default function Conexao() {
                   value={urlLogin}
                   onChange={(e) => setUrlLogin(e.target.value)}
                   placeholder="https://api.instagram.com/oauth/authorize?client_id=...&redirect_uri=...&scope=instagram_business_basic,instagram_business_manage_messages&response_type=code"
-                  className="w-full text-xs font-mono px-3 py-2 border border-slate-200 rounded-lg outline-none focus:border-pink-600 focus:ring-2 focus:ring-pink-100 resize-none"
+                  className="w-full text-xs font-mono px-3 py-2 border border-border rounded-lg outline-none focus:border-brand focus:ring-2 focus:ring-brand resize-none"
                 />
-                <p className="text-[11px] text-slate-500 mt-1">
+                <p className="text-[11px] text-muted-foreground mt-1">
                   Cole a URL de autorização montada no painel da Meta com App ID e permissões. O
                   sistema usará <strong>exatamente esta URL</strong> ao clicar em "Conectar conta".
                 </p>
@@ -1219,7 +1219,7 @@ export default function Conexao() {
                 <button
                   type="submit"
                   disabled={salvandoConfig}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs text-white bg-slate-900 hover:bg-slate-800 active:scale-95 transition disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs text-white bg-foreground hover:bg-foreground active:scale-95 transition disabled:opacity-50"
                 >
                   {salvandoConfig ? (
                     <Loader2 size={14} className="animate-spin" />
@@ -1236,15 +1236,15 @@ export default function Conexao() {
 
       {/* BLOCO: Histórico de Configuração (exclusivo para Administrador) */}
       {isAdmin && (
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <div className="bg-white border border-border rounded-2xl p-6 shadow-sm">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-muted text-foreground flex items-center justify-center">
                 <History size={18} />
               </div>
               <div>
-                <h2 className="text-base font-bold text-slate-900">Histórico de Configuração</h2>
-                <p className="text-xs text-slate-500">
+                <h2 className="text-base font-bold text-foreground">Histórico de Configuração</h2>
+                <p className="text-xs text-muted-foreground">
                   Registro de auditoria de alterações nas credenciais e conexões da Meta.
                 </p>
               </div>
@@ -1252,7 +1252,7 @@ export default function Conexao() {
             <button
               type="button"
               onClick={carregarDados}
-              className="text-xs text-slate-500 hover:text-slate-800 font-semibold flex items-center gap-1.5 p-1.5 rounded-lg hover:bg-slate-100"
+              className="text-xs text-muted-foreground hover:text-foreground font-semibold flex items-center gap-1.5 p-1.5 rounded-lg hover:bg-muted"
               title="Atualizar histórico"
             >
               <RefreshCw size={13} />
@@ -1261,23 +1261,23 @@ export default function Conexao() {
           </div>
 
           {historico.length === 0 ? (
-            <p className="text-xs text-slate-400 py-6 text-center italic">
+            <p className="text-xs text-muted-foreground py-6 text-center italic">
               Nenhuma alteração registrada até o momento.
             </p>
           ) : (
-            <div className="divide-y divide-slate-100 border border-slate-100 rounded-xl overflow-hidden">
+            <div className="divide-y divide-border border border-border rounded-xl overflow-hidden">
               {historico.map((item) => (
-                <div key={item.id} className="p-3.5 hover:bg-slate-50/70 transition text-xs">
+                <div key={item.id} className="p-3.5 hover:bg-muted/70 transition text-xs">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-slate-900">{item.acao}</span>
-                      <span className="text-slate-400">•</span>
-                      <span className="text-slate-600 flex items-center gap-1">
-                        <User size={12} className="text-slate-400" />
+                      <span className="font-bold text-foreground">{item.acao}</span>
+                      <span className="text-muted-foreground">•</span>
+                      <span className="text-foreground flex items-center gap-1">
+                        <User size={12} className="text-muted-foreground" />
                         {item.autor_nome}
                       </span>
                     </div>
-                    <time className="text-[11px] text-slate-400">
+                    <time className="text-[11px] text-muted-foreground">
                       {new Date(item.created).toLocaleDateString('pt-BR', {
                         day: '2-digit',
                         month: '2-digit',
@@ -1288,7 +1288,7 @@ export default function Conexao() {
                     </time>
                   </div>
                   {item.detalhes && (
-                    <p className="text-slate-500 mt-1 text-[11px] font-mono leading-relaxed bg-slate-50 p-2 rounded border border-slate-200/60">
+                    <p className="text-muted-foreground mt-1 text-[11px] font-mono leading-relaxed bg-muted p-2 rounded border border-border/60">
                       {item.detalhes}
                     </p>
                   )}
@@ -1301,17 +1301,17 @@ export default function Conexao() {
 
       {/* BLOCO ETAPA 4: Registro de Avisos Recebidos do Webhook (Exclusivo Admin) */}
       {isAdmin && (
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+        <div className="bg-white border border-border rounded-2xl p-6 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-border">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-pink-100 text-pink-700 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-brand-soft text-brand-strong flex items-center justify-center">
                 <ShieldCheck size={18} />
               </div>
               <div>
-                <h2 className="text-base font-bold text-slate-900">
+                <h2 className="text-base font-bold text-foreground">
                   Registro de Avisos do Webhook (Etapa 4)
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-muted-foreground">
                   Histórico em tempo real de eventos recebidos da Meta, controle de deduplicação e
                   auditoria de recusas.
                 </p>
@@ -1320,7 +1320,7 @@ export default function Conexao() {
             <button
               type="button"
               onClick={carregarDados}
-              className="text-xs text-slate-500 hover:text-slate-800 font-semibold flex items-center gap-1.5 p-1.5 rounded-lg hover:bg-slate-100 self-start sm:self-auto"
+              className="text-xs text-muted-foreground hover:text-foreground font-semibold flex items-center gap-1.5 p-1.5 rounded-lg hover:bg-muted self-start sm:self-auto"
               title="Atualizar avisos"
             >
               <RefreshCw size={13} />
@@ -1329,14 +1329,14 @@ export default function Conexao() {
           </div>
 
           {avisosWebhook.length === 0 ? (
-            <div className="p-6 text-center text-xs text-slate-400 italic bg-slate-50 rounded-xl border border-dashed border-slate-200">
+            <div className="p-6 text-center text-xs text-muted-foreground italic bg-muted rounded-xl border border-dashed border-border">
               Nenhum aviso recebido ainda pelo webhook. Quando a Meta enviar mensagens ou
               verificações para a URL de callback, os eventos aparecerão aqui automaticamente.
             </div>
           ) : (
-            <div className="overflow-x-auto border border-slate-100 rounded-xl">
+            <div className="overflow-x-auto border border-border rounded-xl">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+                <thead className="bg-muted text-foreground font-semibold border-b border-border">
                   <tr>
                     <th className="py-2.5 px-3">Situação</th>
                     <th className="py-2.5 px-3">Tipo</th>
@@ -1345,42 +1345,42 @@ export default function Conexao() {
                     <th className="py-2.5 px-3 text-right">Data e Hora</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-border">
                   {avisosWebhook.map((aviso) => {
                     let badge = (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-success-soft text-success border border-success">
                         <CheckCircle2 size={11} /> Aceito
                       </span>
                     )
                     if (aviso.situacao === 'rejeitado') {
                       badge = (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-300">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-destructive-soft text-destructive border border-destructive">
                           <AlertTriangle size={11} /> Rejeitado
                         </span>
                       )
                     } else if (aviso.situacao === 'eco') {
                       badge = (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-300">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-soft text-brand-strong border border-brand">
                           <Sparkles size={11} /> Eco (Central)
                         </span>
                       )
                     }
 
                     return (
-                      <tr key={aviso.id} className="hover:bg-slate-50/70 transition">
+                      <tr key={aviso.id} className="hover:bg-muted/70 transition">
                         <td className="py-2.5 px-3 whitespace-nowrap">{badge}</td>
-                        <td className="py-2.5 px-3 font-mono text-[11px] text-slate-700 capitalize">
+                        <td className="py-2.5 px-3 font-mono text-[11px] text-foreground capitalize">
                           {aviso.tipo_evento}
                         </td>
                         <td
-                          className="py-2.5 px-3 font-mono text-[11px] text-slate-600 max-w-[200px] truncate"
+                          className="py-2.5 px-3 font-mono text-[11px] text-foreground max-w-[200px] truncate"
                           title={aviso.identificador_evento}
                         >
                           {aviso.identificador_evento}
                         </td>
-                        <td className="py-2.5 px-3 text-slate-700 max-w-[280px]">
+                        <td className="py-2.5 px-3 text-foreground max-w-[280px]">
                           {aviso.motivo_rejeicao ? (
-                            <span className="text-rose-700 font-medium">
+                            <span className="text-destructive font-medium">
                               {aviso.motivo_rejeicao}
                             </span>
                           ) : aviso.texto_mensagem ? (
@@ -1388,10 +1388,10 @@ export default function Conexao() {
                               "{aviso.texto_mensagem}"
                             </span>
                           ) : (
-                            <span className="text-slate-400 italic">Sem conteúdo textual</span>
+                            <span className="text-muted-foreground italic">Sem conteúdo textual</span>
                           )}
                         </td>
-                        <td className="py-2.5 px-3 text-right text-slate-400 whitespace-nowrap text-[11px]">
+                        <td className="py-2.5 px-3 text-right text-muted-foreground whitespace-nowrap text-[11px]">
                           {formatarData(aviso.data_recebimento || aviso.created)}
                         </td>
                       </tr>
