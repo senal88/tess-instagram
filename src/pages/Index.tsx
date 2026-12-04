@@ -384,23 +384,23 @@ export default function Index() {
   const renderBadgeSituacaoApp = () => {
     if (appSituacao === 'publicado') {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
-          <ShieldCheck size={11} className="text-emerald-700" />
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-success-soft text-success border border-success">
+          <ShieldCheck size={11} className="text-success" />
           App Publicado
         </span>
       )
     }
     if (appSituacao === 'em revisão') {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-300">
-          <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse" />
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-soft text-brand-strong border border-brand">
+          <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
           App em Revisão
         </span>
       )
     }
     return (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
-        <span className="w-1.5 h-1.5 rounded-full bg-amber-600" />
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-warning-soft text-warning border border-warning">
+        <span className="w-1.5 h-1.5 rounded-full bg-warning" />
         App em Teste
       </span>
     )
@@ -411,13 +411,13 @@ export default function Index() {
       <div className="conversation-panel animate-fade-in-up">
         {/* Alerta oficial no topo da inbox enquanto o app NÃO estiver publicado */}
         {!isPublicado && (
-          <div className="bg-amber-50 border-b border-amber-200 px-3.5 py-2 text-[11px] text-amber-950 flex items-start gap-2 shadow-xs transition-all duration-300">
-            <AlertTriangle size={14} className="text-amber-600 flex-shrink-0 mt-0.5" />
+          <div className="bg-warning-soft border-b border-warning px-3.5 py-2 text-[11px] text-warning flex items-start gap-2 shadow-xs transition-all duration-300">
+            <AlertTriangle size={14} className="text-warning flex-shrink-0 mt-0.5" />
             <div className="flex-1 leading-snug">
               <span className="font-semibold">
                 Integração em modo teste — só contas com papel no app mandam mensagem.
               </span>
-              <p className="text-amber-800 mt-0.5 text-[10.5px]">
+              <p className="text-warning mt-0.5 text-[10.5px]">
                 {appSituacao === 'em revisão'
                   ? 'O aplicativo foi enviado para análise na Meta. Até a aprovação final, apenas administradores e testadores autorizados conseguem interagir.'
                   : 'Para receber mensagens de qualquer seguidor, envie o app para revisão no painel da Meta e marque como "publicado".'}
@@ -425,7 +425,7 @@ export default function Index() {
             </div>
             <Link
               to="/conexao"
-              className="text-amber-900 underline font-bold hover:text-amber-950 text-[10px] whitespace-nowrap self-center ml-1"
+              className="text-warning underline font-bold hover:text-warning text-[10px] whitespace-nowrap self-center ml-1"
             >
               Ver detalhes
             </Link>
@@ -444,16 +444,16 @@ export default function Index() {
               {isConectada ? (
                 <>
                   <strong>{conexaoStatus?.conta_usuario || 'Instagram'}</strong>{' '}
-                  <span className="text-slate-600 text-xs">•</span>
+                  <span className="text-foreground text-xs">•</span>
                 </>
               ) : (
-                <span className="text-slate-500">Instagram: desconectada</span>
+                <span className="text-muted-foreground">Instagram: desconectada</span>
               )}
             </span>
             {renderBadgeSituacaoApp()}
             {conexaoStatus?.data_mudanca_situacao && (
               <span
-                className="text-[10px] text-slate-500 hidden sm:inline"
+                className="text-[10px] text-muted-foreground hidden sm:inline"
                 title={`Última alteração de situação: ${formatarDataMudanca(conexaoStatus.data_mudanca_situacao)}`}
               >
                 ({formatarDataMudanca(conexaoStatus.data_mudanca_situacao)})
@@ -530,7 +530,7 @@ export default function Index() {
                             e.stopPropagation()
                             navigate(`/conversa/${conversation.id}`)
                           }}
-                          className="text-slate-400 hover:text-pink-600 p-0.5 rounded transition-colors"
+                          className="text-muted-foreground hover:text-brand-strong p-0.5 rounded transition-colors"
                           title="Abrir tela de trabalho da conversa"
                         >
                           <ExternalLink size={12} />
@@ -577,7 +577,7 @@ export default function Index() {
                   <strong>{selected.cliente_nome}</strong>
                   <span>{selected.cliente_usuario}</span>
                 </div>
-                <p className="text-[11px] text-slate-500 font-normal mt-0.5 flex items-center gap-1.5 flex-wrap">
+                <p className="text-[11px] text-muted-foreground font-normal mt-0.5 flex items-center gap-1.5 flex-wrap">
                   <span>{ordinalLabel}</span>
                   {mesAnoDesde && (
                     <>
@@ -590,7 +590,7 @@ export default function Index() {
               <div className="flex items-center gap-2">
                 <Link
                   to={`/conversa/${selected.id}`}
-                  className="hidden md:inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold text-pink-700 bg-pink-50 hover:bg-pink-100 border border-pink-200 rounded-lg transition-colors"
+                  className="hidden md:inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold text-brand-strong bg-brand-soft hover:bg-brand-soft border border-brand rounded-lg transition-colors"
                   title="Abrir tela de trabalho dedicada com histórico completo"
                 >
                   <ExternalLink size={13} />
@@ -603,7 +603,7 @@ export default function Index() {
             {/* Painel lateral de Contexto & Notas Internas integrado na visualização */}
             <div className="flex flex-col md:flex-row flex-1 overflow-hidden">
               {/* HISTÓRICO DE MENSAGENS */}
-              <div className="flex-1 flex flex-col min-w-0 border-b md:border-b-0 md:border-r border-slate-200">
+              <div className="flex-1 flex flex-col min-w-0 border-b md:border-b-0 md:border-r border-border">
                 <div className="message-history flex-1 overflow-y-auto">
                   {mensagens.map((message) => (
                     <div
@@ -633,31 +633,31 @@ export default function Index() {
                 </div>
 
                 {/* Bloco de conformidade com as regras da Meta & Janela de Resposta */}
-                <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-200 text-xs shrink-0">
+                <div className="px-4 py-2.5 bg-muted border-t border-border text-xs shrink-0">
                   <div className="flex items-center justify-between gap-2 mb-1">
-                    <div className="flex items-center gap-1.5 font-bold text-slate-800">
-                      <ShieldCheck size={14} className="text-pink-600" />
+                    <div className="flex items-center gap-1.5 font-bold text-foreground">
+                      <ShieldCheck size={14} className="text-brand-strong" />
                       <span>Regras da Meta (Janela de Resposta)</span>
                     </div>
                     {validacaoJanela?.dentro_janela ? (
-                      <span className="text-[11px] font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-full flex items-center gap-1">
+                      <span className="text-[11px] font-bold text-success bg-success-soft border border-success px-2 py-0.5 rounded-full flex items-center gap-1">
                         <Check size={12} /> Janela de 24h ativa ({validacaoJanela.horas_restantes}h
                         restantes)
                       </span>
                     ) : (
-                      <span className="text-[11px] font-bold text-rose-800 bg-rose-100 border border-rose-300 px-2 py-0.5 rounded-full flex items-center gap-1">
+                      <span className="text-[11px] font-bold text-destructive bg-destructive-soft border border-destructive px-2 py-0.5 rounded-full flex items-center gap-1">
                         <CircleAlert size={12} /> Janela de 24h expirada
                       </span>
                     )}
                   </div>
 
                   {!validacaoJanela?.dentro_janela ? (
-                    <div className="p-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-900 text-[11px] leading-relaxed">
+                    <div className="p-2 rounded-lg bg-destructive-soft border border-destructive text-destructive text-[11px] leading-relaxed">
                       <strong className="block font-bold mb-0.5">Envio bloqueado pela Meta:</strong>
                       {validacaoJanela?.mensagem}
                     </div>
                   ) : (
-                    <p className="text-slate-600 text-[11px] leading-relaxed">
+                    <p className="text-foreground text-[11px] leading-relaxed">
                       Dentro do período de 24 horas da última mensagem do cliente. Respostas até
                       1.000 bytes.
                     </p>
@@ -675,7 +675,7 @@ export default function Index() {
                         type="button"
                         onClick={handlePassarParaEmAtendimento}
                         disabled={saving}
-                        className="px-2.5 py-1.5 text-xs font-semibold text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-300 rounded-lg transition-colors inline-flex items-center gap-1 mr-1"
+                        className="px-2.5 py-1.5 text-xs font-semibold text-warning bg-warning-soft hover:bg-warning-soft border border-warning rounded-lg transition-colors inline-flex items-center gap-1 mr-1"
                         title="Passar situação diretamente para 'Em Atendimento'"
                       >
                         <Check size={13} /> Em Atendimento
@@ -706,20 +706,20 @@ export default function Index() {
               </div>
 
               {/* PAINEL LATERAL DE CONTEXTO E NOTAS INTERNAS */}
-              <div className="w-full md:w-72 lg:w-80 bg-slate-50/50 flex flex-col shrink-0 overflow-hidden">
+              <div className="w-full md:w-72 lg:w-80 bg-muted/50 flex flex-col shrink-0 overflow-hidden">
                 {/* Abas */}
-                <div className="flex border-b border-slate-200 bg-white">
+                <div className="flex border-b border-border bg-white">
                   <button
                     type="button"
                     onClick={() => setSidebarTab('contexto')}
                     className={`flex-1 py-2 text-xs font-bold border-b-2 flex items-center justify-center gap-1 transition-colors ${
                       sidebarTab === 'contexto'
-                        ? 'border-pink-600 text-pink-700 bg-slate-50'
-                        : 'border-transparent text-slate-500 hover:text-slate-800'
+                        ? 'border-brand text-brand-strong bg-muted'
+                        : 'border-transparent text-muted-foreground hover:text-foreground'
                     }`}
                   >
                     <History size={12} /> Contexto
-                    <span className="text-[10px] bg-slate-200 px-1.5 rounded-full">
+                    <span className="text-[10px] bg-muted px-1.5 rounded-full">
                       {totalConversas}
                     </span>
                   </button>
@@ -728,12 +728,12 @@ export default function Index() {
                     onClick={() => setSidebarTab('notas')}
                     className={`flex-1 py-2 text-xs font-bold border-b-2 flex items-center justify-center gap-1 transition-colors ${
                       sidebarTab === 'notas'
-                        ? 'border-pink-600 text-pink-700 bg-slate-50'
-                        : 'border-transparent text-slate-500 hover:text-slate-800'
+                        ? 'border-brand text-brand-strong bg-muted'
+                        : 'border-transparent text-muted-foreground hover:text-foreground'
                     }`}
                   >
-                    <Lock size={12} className="text-amber-600" /> Notas
-                    <span className="text-[10px] bg-amber-100 text-amber-800 font-bold px-1.5 rounded-full border border-amber-200">
+                    <Lock size={12} className="text-warning" /> Notas
+                    <span className="text-[10px] bg-warning-soft text-warning font-bold px-1.5 rounded-full border border-warning">
                       {notasCliente.length}
                     </span>
                   </button>
@@ -743,30 +743,30 @@ export default function Index() {
                   {sidebarTab === 'contexto' ? (
                     <>
                       {/* Resumo do cliente */}
-                      <div className="p-3 bg-white rounded-lg border border-slate-200 shadow-2xs space-y-2">
-                        <div className="text-xs text-slate-600">
-                          <strong className="block text-slate-900 font-bold text-sm">
+                      <div className="p-3 bg-white rounded-lg border border-border shadow-2xs space-y-2">
+                        <div className="text-xs text-foreground">
+                          <strong className="block text-foreground font-bold text-sm">
                             {selected.cliente_nome}
                           </strong>
-                          <span className="text-pink-600 font-medium">
+                          <span className="text-brand-strong font-medium">
                             {selected.cliente_usuario}
                           </span>
                         </div>
-                        <div className="pt-2 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px]">
+                        <div className="pt-2 border-t border-border grid grid-cols-2 gap-2 text-[11px]">
                           <div>
-                            <span className="text-slate-400 block text-[10px] uppercase font-bold">
+                            <span className="text-muted-foreground block text-[10px] uppercase font-bold">
                               Conversas
                             </span>
-                            <strong className="text-slate-800">{ordinalLabel}</strong>
-                            <span className="text-[10px] text-slate-500 block">
+                            <strong className="text-foreground">{ordinalLabel}</strong>
+                            <span className="text-[10px] text-muted-foreground block">
                               ({totalConversas} no total)
                             </span>
                           </div>
                           <div>
-                            <span className="text-slate-400 block text-[10px] uppercase font-bold">
+                            <span className="text-muted-foreground block text-[10px] uppercase font-bold">
                               Cliente desde
                             </span>
-                            <strong className="text-slate-800">{mesAnoDesde || 'Recente'}</strong>
+                            <strong className="text-foreground">{mesAnoDesde || 'Recente'}</strong>
                           </div>
                         </div>
                       </div>
@@ -774,17 +774,17 @@ export default function Index() {
                       {/* Conversas Anteriores */}
                       <div>
                         <div className="flex items-center justify-between mb-1.5">
-                          <span className="text-xs font-bold text-slate-800 flex items-center gap-1">
-                            <History size={12} className="text-slate-500" />
+                          <span className="text-xs font-bold text-foreground flex items-center gap-1">
+                            <History size={12} className="text-muted-foreground" />
                             Conversas anteriores ({conversasAnteriores.length})
                           </span>
-                          <span className="text-[10px] text-slate-400">Só deste cliente</span>
+                          <span className="text-[10px] text-muted-foreground">Só deste cliente</span>
                         </div>
 
                         {conversasAnteriores.length === 0 ? (
-                          <div className="p-3 bg-white rounded-lg border border-slate-200 text-center text-xs text-slate-500">
+                          <div className="p-3 bg-white rounded-lg border border-border text-center text-xs text-muted-foreground">
                             <strong>Nenhuma conversa anterior.</strong>
-                            <p className="text-[11px] text-slate-400 mt-0.5">
+                            <p className="text-[11px] text-muted-foreground mt-0.5">
                               Este é o primeiro atendimento registrado.
                             </p>
                           </div>
@@ -795,15 +795,15 @@ export default function Index() {
                                 key={ant.id}
                                 type="button"
                                 onClick={() => openConversation(ant)}
-                                className="w-full text-left p-2.5 bg-white rounded-lg border border-slate-200 hover:border-pink-300 hover:bg-pink-50/20 transition-all group"
+                                className="w-full text-left p-2.5 bg-white rounded-lg border border-border hover:border-brand hover:bg-brand-soft/20 transition-all group"
                               >
                                 <div className="flex items-center justify-between gap-1 text-[11px] mb-0.5">
                                   <StatusBadge status={ant.situacao} />
-                                  <time className="text-[10px] text-slate-400">
+                                  <time className="text-[10px] text-muted-foreground">
                                     {formatCompact(ant.ultima_mensagem_data)}
                                   </time>
                                 </div>
-                                <span className="text-[11px] font-medium text-pink-700 group-hover:underline">
+                                <span className="text-[11px] font-medium text-brand-strong group-hover:underline">
                                   Ver histórico →
                                 </span>
                               </button>
@@ -815,11 +815,11 @@ export default function Index() {
                   ) : (
                     <>
                       {/* Notas Internas */}
-                      <div className="p-2.5 bg-amber-50/80 border border-amber-200 rounded-lg text-xs text-amber-950">
-                        <strong className="flex items-center gap-1 font-bold text-amber-900">
-                          <Lock size={12} className="text-amber-700" /> Uso exclusivo da equipe
+                      <div className="p-2.5 bg-warning-soft/80 border border-warning rounded-lg text-xs text-warning">
+                        <strong className="flex items-center gap-1 font-bold text-warning">
+                          <Lock size={12} className="text-warning" /> Uso exclusivo da equipe
                         </strong>
-                        <p className="text-[10.5px] text-amber-800 mt-0.5">
+                        <p className="text-[10.5px] text-warning mt-0.5">
                           Notas nunca são enviadas ao cliente e ficam visíveis em qualquer conversa
                           deste cliente.
                         </p>
@@ -831,13 +831,13 @@ export default function Index() {
                           onChange={(e) => setNovaNota(e.target.value)}
                           placeholder="Observação da equipe (ex.: cliente VIP, prefere resposta curta)..."
                           rows={2}
-                          className="w-full text-xs p-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-pink-500 resize-none"
+                          className="w-full text-xs p-2 rounded-lg border border-border focus:outline-none focus:ring-1 focus:ring-brand resize-none"
                           disabled={salvandoNota}
                         />
                         <button
                           type="submit"
                           disabled={salvandoNota || !novaNota.trim()}
-                          className="w-full py-1.5 bg-slate-900 text-white rounded-lg text-xs font-semibold hover:bg-slate-800 disabled:opacity-50 inline-flex items-center justify-center gap-1"
+                          className="w-full py-1.5 bg-foreground text-white rounded-lg text-xs font-semibold hover:bg-foreground disabled:opacity-50 inline-flex items-center justify-center gap-1"
                         >
                           {salvandoNota ? (
                             <Loader2 size={12} className="animate-spin" />
@@ -850,9 +850,9 @@ export default function Index() {
 
                       <div className="space-y-2">
                         {notasCliente.length === 0 ? (
-                          <div className="p-3 bg-white rounded-lg border border-slate-200 text-center text-xs text-slate-500">
+                          <div className="p-3 bg-white rounded-lg border border-border text-center text-xs text-muted-foreground">
                             <strong>Nenhuma nota interna ainda.</strong>
-                            <p className="text-[10.5px] text-slate-400 mt-0.5">
+                            <p className="text-[10.5px] text-muted-foreground mt-0.5">
                               Registre a primeira observação da equipe.
                             </p>
                           </div>
@@ -860,11 +860,11 @@ export default function Index() {
                           notasCliente.map((n) => (
                             <div
                               key={n.id}
-                              className="p-2.5 bg-white rounded-lg border border-amber-200 text-xs space-y-1 shadow-2xs"
+                              className="p-2.5 bg-white rounded-lg border border-warning text-xs space-y-1 shadow-2xs"
                             >
-                              <p className="text-slate-800 leading-snug">{n.texto}</p>
-                              <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1 border-t border-slate-100">
-                                <span className="font-semibold text-slate-600">
+                              <p className="text-foreground leading-snug">{n.texto}</p>
+                              <div className="flex items-center justify-between text-[10px] text-muted-foreground pt-1 border-t border-border">
+                                <span className="font-semibold text-foreground">
                                   {n.expand?.autor_id?.name || 'Equipe'}
                                 </span>
                                 <time>{formatCompact(n.data)}</time>

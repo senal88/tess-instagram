@@ -1,3 +1,5 @@
+import { BrandHeader } from '@/components/brand/BrandHeader'
+import { BrandBadge } from '@/components/brand/BrandBadge'
 import { useState, type FormEvent } from 'react'
 import { Eye, EyeOff, Instagram, Loader2 } from 'lucide-react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
@@ -30,6 +32,8 @@ export default function Login() {
 
   return (
     <main className="auth-page">
+<BrandHeader className="absolute top-5 left-5 z-10" />
+<BrandBadge className="fixed bottom-3 right-3 z-10" />
       <section className="auth-card animate-fade-in-up">
         <div className="brand-mark">
           <Instagram size={28} />

@@ -551,8 +551,8 @@ export default function ConversaPage() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] gap-3 text-slate-500">
-        <Loader2 className="w-8 h-8 animate-spin text-pink-600" />
+      <div className="flex flex-col items-center justify-center min-h-[60vh] gap-3 text-muted-foreground">
+        <Loader2 className="w-8 h-8 animate-spin text-brand-strong" />
         <p className="text-sm font-medium">Carregando conversa e contexto...</p>
       </div>
     )
@@ -561,14 +561,14 @@ export default function ConversaPage() {
   if (!conversa) {
     return (
       <div className="p-8 max-w-lg mx-auto text-center">
-        <CircleAlert className="w-12 h-12 text-rose-500 mx-auto mb-3" />
-        <h2 className="text-lg font-bold text-slate-900 mb-1">Conversa não encontrada</h2>
-        <p className="text-sm text-slate-600 mb-4">
+        <CircleAlert className="w-12 h-12 text-destructive mx-auto mb-3" />
+        <h2 className="text-lg font-bold text-foreground mb-1">Conversa não encontrada</h2>
+        <p className="text-sm text-foreground mb-4">
           A conversa solicitada não existe ou foi arquivada.
         </p>
         <Link
           to="/"
-          className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-lg text-sm font-semibold hover:bg-slate-800"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-foreground text-white rounded-lg text-sm font-semibold hover:bg-foreground"
         >
           <ArrowLeft size={16} /> Voltar para a Inbox
         </Link>
@@ -577,19 +577,19 @@ export default function ConversaPage() {
   }
 
   return (
-    <div className="flex flex-col lg:flex-row h-[calc(100vh-4rem)] lg:h-screen w-full overflow-hidden bg-slate-100">
+    <div className="flex flex-col lg:flex-row h-[calc(100vh-4rem)] lg:h-screen w-full overflow-hidden bg-muted">
       {/* =========================================================================
           COLUNA PRINCIPAL: CABEÇALHO + HISTÓRICO DE MENSAGENS + BARRA DE SITUAÇÃO
           ========================================================================= */}
-      <div className="flex-1 flex flex-col min-w-0 bg-white border-r border-slate-200">
+      <div className="flex-1 flex flex-col min-w-0 bg-white border-r border-border">
         {/* CABEÇALHO DA CONVERSA */}
-        <header className="px-4 py-3 bg-white border-b border-slate-200 flex items-center justify-between gap-3 shadow-xs shrink-0">
+        <header className="px-4 py-3 bg-white border-b border-border flex items-center justify-between gap-3 shadow-xs shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             {/* Se está vendo uma conversa anterior, botão para voltar à conversa de origem */}
             {originConversaId ? (
               <button
                 onClick={() => navigate(`/conversa/${originConversaId}`)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-pink-700 bg-pink-50 hover:bg-pink-100 border border-pink-200 rounded-lg transition-colors shrink-0"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-brand-strong bg-brand-soft hover:bg-brand-soft border border-brand rounded-lg transition-colors shrink-0"
                 title="Voltar para a conversa em atendimento"
               >
                 <ArrowLeft size={14} />
@@ -598,7 +598,7 @@ export default function ConversaPage() {
             ) : (
               <Link
                 to="/"
-                className="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors shrink-0"
+                className="p-1.5 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors shrink-0"
                 title="Voltar para a Inbox"
                 aria-label="Voltar para a Inbox"
               >
@@ -612,14 +612,14 @@ export default function ConversaPage() {
 
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <strong className="text-sm md:text-base font-bold text-slate-900 truncate">
+                <strong className="text-sm md:text-base font-bold text-foreground truncate">
                   {conversa.cliente_nome}
                 </strong>
-                <span className="text-xs font-medium text-pink-600 bg-pink-50 px-2 py-0.5 rounded-md border border-pink-100">
+                <span className="text-xs font-medium text-brand-strong bg-brand-soft px-2 py-0.5 rounded-md border border-brand">
                   {conversa.cliente_usuario}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 truncate flex items-center gap-2 mt-0.5">
+              <p className="text-[11px] text-muted-foreground truncate flex items-center gap-2 mt-0.5">
                 <span>{ordinalStr}</span>
                 <span>•</span>
                 <span>Cliente desde {formatMonthYear(dataDesdeQuando)}</span>
@@ -638,7 +638,7 @@ export default function ConversaPage() {
               <button
                 onClick={handlePassarParaEmAtendimento}
                 disabled={savingStatus}
-                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-300 rounded-lg transition-colors"
+                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-warning bg-warning-soft hover:bg-warning-soft border border-warning rounded-lg transition-colors"
                 title="Colocar esta conversa em atendimento imediatamente"
               >
                 {savingStatus ? (
@@ -654,16 +654,16 @@ export default function ConversaPage() {
 
         {/* ALERTA DE CONVERSA ANTERIOR (se aplicável) */}
         {originConversaId && (
-          <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 text-xs text-amber-900 flex items-center justify-between gap-2 shrink-0">
+          <div className="bg-warning-soft border-b border-warning px-4 py-2 text-xs text-warning flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2">
-              <History size={15} className="text-amber-700 shrink-0" />
+              <History size={15} className="text-warning shrink-0" />
               <span>
                 Você está visualizando um <strong>atendimento anterior</strong> deste cliente.
               </span>
             </div>
             <button
               onClick={() => navigate(`/conversa/${originConversaId}`)}
-              className="text-pink-700 hover:text-pink-900 font-bold underline text-xs"
+              className="text-brand-strong hover:text-brand-strong font-bold underline text-xs"
             >
               Retornar à conversa atual
             </button>
@@ -671,7 +671,7 @@ export default function ConversaPage() {
         )}
 
         {/* HISTÓRICO COMPLETO DE MENSAGENS (sem paginação visível) */}
-        <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-3 bg-[#f8fafc]">
+        <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-3 bg-background">
           {mensagens.length === 0 ? (
             <div className="empty-state my-auto">
               <div className="empty-illustration animate-float">
@@ -690,17 +690,17 @@ export default function ConversaPage() {
               return (
                 <div key={message.id} className={`message-row ${isCentral ? 'sent' : 'received'}`}>
                   <article className="message-bubble">
-                    <strong className="text-[11px] block font-semibold text-slate-700 mb-1">
+                    <strong className="text-[11px] block font-semibold text-foreground mb-1">
                       {nomeAutor}
                     </strong>
                     <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.texto}</p>
-                    <footer className="flex items-center gap-1.5 mt-1.5 text-[10px] text-slate-500">
+                    <footer className="flex items-center gap-1.5 mt-1.5 text-[10px] text-muted-foreground">
                       <time title={new Date(message.data_hora).toLocaleString('pt-BR')}>
                         {formatCompact(message.data_hora)}
                       </time>
                       {message.situacao === 'erro' && (
                         <span
-                          className="inline-flex items-center gap-1 text-rose-700 bg-rose-100 border border-rose-300 px-1.5 py-0.2 rounded font-semibold"
+                          className="inline-flex items-center gap-1 text-destructive bg-destructive-soft border border-destructive px-1.5 py-0.2 rounded font-semibold"
                           title={message.motivo_erro || 'Falha no envio da mensagem'}
                         >
                           <CircleAlert size={12} /> {message.motivo_erro || 'Erro no envio'}
@@ -713,27 +713,27 @@ export default function ConversaPage() {
                               ? `Enviada via Meta (ID: ${message.identificador_externo})`
                               : 'Enviada via Meta'
                           }
-                          className="inline-flex items-center gap-1 text-emerald-700 font-medium"
+                          className="inline-flex items-center gap-1 text-success font-medium"
                         >
-                          <Check size={12} className="text-emerald-600" />
+                          <Check size={12} className="text-success" />
                           <span>enviada</span>
                         </span>
                       )}
                       {message.situacao === 'recebida' && (
-                        <span className="text-[9px] text-slate-400">Instagram</span>
+                        <span className="text-[9px] text-muted-foreground">Instagram</span>
                       )}
                     </footer>
 
                     {/* Botão Tentar de Novo quando a mensagem estiver em situação 'erro' */}
                     {message.situacao === 'erro' && isCentral && (
-                      <div className="mt-2 pt-1.5 border-t border-rose-200/80 flex items-center justify-between gap-2">
-                        <span className="text-[10px] text-rose-800 font-medium truncate">
+                      <div className="mt-2 pt-1.5 border-t border-destructive/80 flex items-center justify-between gap-2">
+                        <span className="text-[10px] text-destructive font-medium truncate">
                           {message.motivo_erro || 'Envio não concluído'}
                         </span>
                         <button
                           type="button"
                           onClick={() => handleTentarDeNovo(message)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded-md text-[11px] font-bold transition shadow-2xs shrink-0"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-destructive hover:bg-destructive text-white rounded-md text-[11px] font-bold transition shadow-2xs shrink-0"
                           title="Reenviar o mesmo texto pela via oficial"
                         >
                           <RefreshCw size={11} />
@@ -750,24 +750,24 @@ export default function ConversaPage() {
         </div>
 
         {/* REGRA OFICIAL DA META (JANELA DE RESPOSTA 24H) */}
-        <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-200 text-xs shrink-0">
+        <div className="px-4 py-2.5 bg-muted border-t border-border text-xs shrink-0">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 font-semibold text-slate-800">
-              <ShieldCheck size={14} className="text-pink-600" />
+            <div className="flex items-center gap-1.5 font-semibold text-foreground">
+              <ShieldCheck size={14} className="text-brand-strong" />
               <span>Regra oficial da Meta (Janela de Resposta)</span>
             </div>
             {validacaoJanela?.dentro_janela ? (
-              <span className="text-[11px] font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-full flex items-center gap-1">
+              <span className="text-[11px] font-bold text-success bg-success-soft border border-success px-2 py-0.5 rounded-full flex items-center gap-1">
                 <Check size={11} /> Janela ativa ({validacaoJanela.horas_restantes}h restantes)
               </span>
             ) : (
-              <span className="text-[11px] font-bold text-rose-800 bg-rose-100 border border-rose-300 px-2 py-0.5 rounded-full flex items-center gap-1">
+              <span className="text-[11px] font-bold text-destructive bg-destructive-soft border border-destructive px-2 py-0.5 rounded-full flex items-center gap-1">
                 <CircleAlert size={11} /> Janela de 24h expirada
               </span>
             )}
           </div>
           {!validacaoJanela?.dentro_janela && (
-            <p className="text-[11px] text-rose-900 mt-1 leading-tight">
+            <p className="text-[11px] text-destructive mt-1 leading-tight">
               {validacaoJanela?.mensagem ||
                 'O cliente precisa enviar uma nova mensagem para reabrir a janela de 24h.'}
             </p>
@@ -777,31 +777,31 @@ export default function ConversaPage() {
         {/* =====================================================================
             CAIXA DE RESPOSTA / RASCUNHO EDITÁVEL COM COPILOTO IA (ETAPA 6)
             ===================================================================== */}
-        <div className="p-3 md:p-4 bg-white border-t border-slate-200 shrink-0 space-y-2.5">
+        <div className="p-3 md:p-4 bg-white border-t border-border shrink-0 space-y-2.5">
           {/* BARRA SUPERIOR DA CAIXA: BOTÕES DE AÇÃO DO COPILOTO + STATUS DO RASCUNHO */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                <Bot size={15} className="text-pink-600" />
+              <span className="text-xs font-bold text-foreground flex items-center gap-1.5">
+                <Bot size={15} className="text-brand-strong" />
                 <span>Rascunho de Resposta</span>
               </span>
 
               {/* Tag da situação do rascunho: "sugestão" | "editado" | "pronto para envio" */}
               {rascunhoSituacao === 'sugestao' && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800 border border-purple-300 animate-pulse">
-                  <Sparkles size={11} className="text-purple-600" />
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-soft text-brand-strong border border-brand animate-pulse">
+                  <Sparkles size={11} className="text-brand-strong" />
                   Sugestão da IA
                 </span>
               )}
               {rascunhoSituacao === 'editado' && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
-                  <Edit3 size={11} className="text-amber-700" />
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-warning-soft text-warning border border-warning">
+                  <Edit3 size={11} className="text-warning" />
                   Editado pelo atendente
                 </span>
               )}
               {rascunhoSituacao === 'pronto_para_envio' && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
-                  <CheckCircle size={11} className="text-emerald-700" />
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-success-soft text-success border border-success">
+                  <CheckCircle size={11} className="text-success" />
                   Pronto para envio
                 </span>
               )}
@@ -813,11 +813,11 @@ export default function ConversaPage() {
                 type="button"
                 onClick={handleResumirConversa}
                 disabled={resumindo || sugerindo}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 rounded-lg text-xs font-bold transition shadow-2xs disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-brand-soft hover:bg-brand-soft text-brand-strong border border-brand rounded-lg text-xs font-bold transition shadow-2xs disabled:opacity-50"
                 title="A IA lê o histórico e devolve um resumo curto no painel de contexto"
               >
                 {resumindo ? (
-                  <Loader2 size={13} className="animate-spin text-pink-600" />
+                  <Loader2 size={13} className="animate-spin text-brand-strong" />
                 ) : (
                   <FileText size={13} />
                 )}
@@ -828,7 +828,7 @@ export default function ConversaPage() {
                 type="button"
                 onClick={handleSugerirResposta}
                 disabled={sugerindo || resumindo}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 text-white rounded-lg text-xs font-bold transition shadow-xs disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-brand to-brand hover:from-brand hover:to-brand text-white rounded-lg text-xs font-bold transition shadow-xs disabled:opacity-50"
                 title="A IA escreve um rascunho na caixa de resposta, considerando o resumo, o histórico e as notas internas"
               >
                 {sugerindo ? (
@@ -848,15 +848,15 @@ export default function ConversaPage() {
               onChange={handleAlterarTextoRascunho}
               rows={3}
               placeholder="Clique em 'Sugerir resposta' para gerar um rascunho com o tom da marca, ou digite livremente aqui..."
-              className="w-full text-xs md:text-sm p-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-pink-500/20 focus:border-pink-500 resize-none text-slate-800 placeholder:text-slate-400 bg-white"
+              className="w-full text-xs md:text-sm p-3 rounded-xl border border-border focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand resize-none text-foreground placeholder:text-muted-foreground bg-white"
             />
           </div>
 
           {/* BARRA DE AÇÕES DO RASCUNHO + REGRAS HUMANAS */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 border-t border-slate-100">
-            <div className="flex items-center gap-2 text-[11px] text-slate-500">
-              <span className="font-semibold text-slate-700 flex items-center gap-1">
-                <Lock size={12} className="text-slate-400" />
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 border-t border-border">
+            <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+              <span className="font-semibold text-foreground flex items-center gap-1">
+                <Lock size={12} className="text-muted-foreground" />
                 A IA NUNCA envia mensagem
               </span>
               <span>•</span>
@@ -869,7 +869,7 @@ export default function ConversaPage() {
                   type="button"
                   onClick={handleLimparRascunho}
                   disabled={salvandoRascunho}
-                  className="px-2.5 py-1 text-slate-500 hover:text-slate-800 text-xs font-medium rounded-lg hover:bg-slate-100 transition"
+                  className="px-2.5 py-1 text-muted-foreground hover:text-foreground text-xs font-medium rounded-lg hover:bg-muted transition"
                 >
                   Limpar
                 </button>
@@ -880,7 +880,7 @@ export default function ConversaPage() {
                   type="button"
                   onClick={() => handleSalvarRascunhoManual('editado')}
                   disabled={salvandoRascunho}
-                  className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg border border-slate-200 transition"
+                  className="px-3 py-1.5 bg-muted hover:bg-muted text-foreground text-xs font-bold rounded-lg border border-border transition"
                 >
                   Salvar rascunho
                 </button>
@@ -893,8 +893,8 @@ export default function ConversaPage() {
                   disabled={salvandoRascunho || rascunhoSituacao === 'pronto_para_envio'}
                   className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-2xs ${
                     rascunhoSituacao === 'pronto_para_envio'
-                      ? 'bg-emerald-600 text-white cursor-default'
-                      : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-300'
+                      ? 'bg-success text-white cursor-default'
+                      : 'bg-success-soft text-success hover:bg-success-soft border border-success'
                   }`}
                 >
                   <Check size={13} />
@@ -915,7 +915,7 @@ export default function ConversaPage() {
                   !conexaoAtiva ||
                   (validacaoJanela !== null && !validacaoJanela.dentro_janela)
                 }
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-white text-xs font-bold rounded-lg transition shadow-xs disabled:opacity-45 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-gradient-to-r from-brand to-destructive hover:from-brand hover:to-destructive text-white text-xs font-bold rounded-lg transition shadow-xs disabled:opacity-45 disabled:cursor-not-allowed"
                 title={
                   !conexaoAtiva
                     ? 'Conecte a conta do Instagram para enviar'
@@ -934,9 +934,9 @@ export default function ConversaPage() {
 
           {/* AVISOS DE BLOQUEIO CLAROS SOBRE CONEXÃO OU JANELA */}
           {!carregandoConexao && !conexaoAtiva && (
-            <div className="p-2.5 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-900 flex items-center justify-between gap-2">
+            <div className="p-2.5 bg-warning-soft border border-warning rounded-lg text-xs text-warning flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <AlertTriangle size={15} className="text-amber-600 shrink-0" />
+                <AlertTriangle size={15} className="text-warning shrink-0" />
                 <span>
                   <strong>Instagram desconectado:</strong> conecte a conta oficial da Meta nas
                   configurações para habilitar o envio de respostas.
@@ -944,7 +944,7 @@ export default function ConversaPage() {
               </div>
               <Link
                 to="/conexao"
-                className="text-pink-700 hover:text-pink-900 underline font-bold shrink-0 text-xs"
+                className="text-brand-strong hover:text-brand-strong underline font-bold shrink-0 text-xs"
               >
                 Conectar agora →
               </Link>
@@ -952,8 +952,8 @@ export default function ConversaPage() {
           )}
 
           {validacaoJanela && !validacaoJanela.dentro_janela && (
-            <div className="p-2.5 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-900 flex items-start gap-2">
-              <CircleAlert size={15} className="text-rose-600 shrink-0 mt-0.5" />
+            <div className="p-2.5 bg-destructive-soft border border-destructive rounded-lg text-xs text-destructive flex items-start gap-2">
+              <CircleAlert size={15} className="text-destructive shrink-0 mt-0.5" />
               <div>
                 <strong>Envio bloqueado pela política da Meta:</strong> a janela padrão de 24 horas
                 encerrou-se. Conforme as regras oficiais, só é possível responder quando o cliente
@@ -1005,16 +1005,16 @@ export default function ConversaPage() {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-foreground/60 backdrop-blur-xs animate-in fade-in duration-150"
         >
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-            <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-border space-y-4">
+            <div className="flex items-start justify-between gap-3 border-b border-border pb-3">
               <div>
-                <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <ShieldCheck size={20} className="text-pink-600" />
+                <h3 className="text-base font-bold text-foreground flex items-center gap-2">
+                  <ShieldCheck size={20} className="text-brand-strong" />
                   <span>Confirmação Humana de Envio</span>
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-muted-foreground mt-0.5">
                   A resposta sairá pela via oficial da Meta para o Instagram Direct do cliente.
                 </p>
               </div>
@@ -1022,7 +1022,7 @@ export default function ConversaPage() {
                 type="button"
                 onClick={() => setDialogoEnvioAberto(false)}
                 disabled={enviandoResposta}
-                className="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-100 transition"
+                className="text-muted-foreground hover:text-foreground p-1 rounded-lg hover:bg-muted transition"
                 aria-label="Fechar"
               >
                 ✕
@@ -1030,19 +1030,19 @@ export default function ConversaPage() {
             </div>
 
             {/* DADOS DO DESTINATÁRIO */}
-            <div className="bg-pink-50/70 border border-pink-100 rounded-xl p-3 space-y-1 text-xs">
+            <div className="bg-brand-soft/70 border border-brand rounded-xl p-3 space-y-1 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-slate-600 font-medium">Destinatário oficial:</span>
-                <span className="font-bold text-pink-700 bg-white px-2 py-0.5 rounded border border-pink-200">
+                <span className="text-foreground font-medium">Destinatário oficial:</span>
+                <span className="font-bold text-brand-strong bg-white px-2 py-0.5 rounded border border-brand">
                   {conversa.cliente_usuario}
                 </span>
               </div>
-              <div className="flex items-center justify-between text-[11px] text-slate-500">
+              <div className="flex items-center justify-between text-[11px] text-muted-foreground">
                 <span>Nome do cliente:</span>
-                <span className="font-semibold text-slate-700">{conversa.cliente_nome}</span>
+                <span className="font-semibold text-foreground">{conversa.cliente_nome}</span>
               </div>
               {conversa.cliente_ig_id && (
-                <div className="flex items-center justify-between text-[10px] text-slate-400 font-mono">
+                <div className="flex items-center justify-between text-[10px] text-muted-foreground font-mono">
                   <span>ID oficial Meta (Direct):</span>
                   <span>{conversa.cliente_ig_id}</span>
                 </div>
@@ -1051,38 +1051,38 @@ export default function ConversaPage() {
 
             {/* TEXTO COMPLETO DA RESPOSTA */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700">
+              <label className="text-xs font-bold text-foreground">
                 Texto completo que será enviado:
               </label>
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs md:text-sm text-slate-900 leading-relaxed max-h-48 overflow-y-auto whitespace-pre-wrap font-sans">
+              <div className="p-3 bg-muted border border-border rounded-xl text-xs md:text-sm text-foreground leading-relaxed max-h-48 overflow-y-auto whitespace-pre-wrap font-sans">
                 {textoParaEnviar}
               </div>
             </div>
 
             {/* OPÇÃO DE TRANSIÇÃO DE SITUAÇÃO APÓS O ENVIO */}
-            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80">
-              <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-800">
+            <div className="p-3 bg-muted rounded-xl border border-border/80">
+              <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-foreground">
                 <input
                   type="checkbox"
                   checked={mudarParaAguardando}
                   onChange={(e) => setMudarParaAguardando(e.target.checked)}
                   disabled={enviandoResposta}
-                  className="rounded border-slate-300 text-pink-600 focus:ring-pink-500 h-4 w-4"
+                  className="rounded border-border text-brand-strong focus:ring-brand h-4 w-4"
                 />
                 <span>Passar a conversa para "Aguardando Cliente" após o envio</span>
               </label>
-              <p className="text-[11px] text-slate-500 mt-1 ml-6 leading-tight">
+              <p className="text-[11px] text-muted-foreground mt-1 ml-6 leading-tight">
                 Recomendado para manter a inbox organizada enquanto o cliente lê e responde.
               </p>
             </div>
 
             {/* BOTÕES DE AÇÃO: SÓ ENVIA COM "CONFIRMAR ENVIO" */}
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-border">
               <button
                 type="button"
                 onClick={() => setDialogoEnvioAberto(false)}
                 disabled={enviandoResposta}
-                className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition"
+                className="px-4 py-2 rounded-xl text-xs font-bold text-foreground hover:text-foreground hover:bg-muted transition"
               >
                 Cancelar
               </button>
@@ -1090,7 +1090,7 @@ export default function ConversaPage() {
                 type="button"
                 onClick={handleConfirmarEnvio}
                 disabled={enviandoResposta}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-white rounded-xl text-xs font-bold shadow-md hover:shadow-lg transition disabled:opacity-60 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-brand to-destructive hover:from-brand hover:to-destructive text-white rounded-xl text-xs font-bold shadow-md hover:shadow-lg transition disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {enviandoResposta ? (
                   <>
@@ -1112,11 +1112,11 @@ export default function ConversaPage() {
       {/* =========================================================================
           PAINEL LATERAL: CONTEXTO DO CLIENTE & NOTAS INTERNAS (EQUIPE)
           ========================================================================= */}
-      <aside className="w-full lg:w-96 xl:w-[420px] bg-white border-t lg:border-t-0 lg:border-l border-slate-200 flex flex-col shrink-0 overflow-hidden">
+      <aside className="w-full lg:w-96 xl:w-[420px] bg-white border-t lg:border-t-0 lg:border-l border-border flex flex-col shrink-0 overflow-hidden">
         {/* CABEÇALHO DO PAINEL LATERAL COM ABAS */}
-        <div className="border-b border-slate-200 bg-slate-50/80 px-4 pt-3 shrink-0">
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-600 mb-2">
-            <User size={14} className="text-pink-600" />
+        <div className="border-b border-border bg-muted/80 px-4 pt-3 shrink-0">
+          <div className="flex items-center gap-2 text-xs font-semibold text-foreground mb-2">
+            <User size={14} className="text-brand-strong" />
             <span>Painel do Cliente</span>
           </div>
 
@@ -1125,13 +1125,13 @@ export default function ConversaPage() {
               onClick={() => setActiveTab('contexto')}
               className={`flex-1 py-2 text-xs font-bold border-b-2 transition-colors flex items-center justify-center gap-1.5 ${
                 activeTab === 'contexto'
-                  ? 'border-pink-600 text-pink-700 bg-white rounded-t-md shadow-2xs'
-                  : 'border-transparent text-slate-600 hover:text-slate-900'
+                  ? 'border-brand text-brand-strong bg-white rounded-t-md shadow-2xs'
+                  : 'border-transparent text-foreground hover:text-foreground'
               }`}
             >
               <History size={13} />
               <span>Contexto</span>
-              <span className="text-[10px] bg-slate-200 text-slate-700 px-1.5 py-0.2 rounded-full">
+              <span className="text-[10px] bg-muted text-foreground px-1.5 py-0.2 rounded-full">
                 {totalConversasCliente}
               </span>
             </button>
@@ -1139,13 +1139,13 @@ export default function ConversaPage() {
               onClick={() => setActiveTab('notas')}
               className={`flex-1 py-2 text-xs font-bold border-b-2 transition-colors flex items-center justify-center gap-1.5 ${
                 activeTab === 'notas'
-                  ? 'border-pink-600 text-pink-700 bg-white rounded-t-md shadow-2xs'
-                  : 'border-transparent text-slate-600 hover:text-slate-900'
+                  ? 'border-brand text-brand-strong bg-white rounded-t-md shadow-2xs'
+                  : 'border-transparent text-foreground hover:text-foreground'
               }`}
             >
-              <Lock size={12} className="text-amber-600" />
+              <Lock size={12} className="text-warning" />
               <span>Notas</span>
-              <span className="text-[10px] bg-amber-100 text-amber-800 font-bold px-1.5 py-0.2 rounded-full border border-amber-200">
+              <span className="text-[10px] bg-warning-soft text-warning font-bold px-1.5 py-0.2 rounded-full border border-warning">
                 {notas.length}
               </span>
             </button>
@@ -1153,13 +1153,13 @@ export default function ConversaPage() {
               onClick={() => setActiveTab('auditoria')}
               className={`flex-1 py-2 text-xs font-bold border-b-2 transition-colors flex items-center justify-center gap-1.5 ${
                 activeTab === 'auditoria'
-                  ? 'border-pink-600 text-pink-700 bg-white rounded-t-md shadow-2xs'
-                  : 'border-transparent text-slate-600 hover:text-slate-900'
+                  ? 'border-brand text-brand-strong bg-white rounded-t-md shadow-2xs'
+                  : 'border-transparent text-foreground hover:text-foreground'
               }`}
             >
-              <Bot size={12} className="text-purple-600" />
+              <Bot size={12} className="text-brand-strong" />
               <span>IA Logs</span>
-              <span className="text-[10px] bg-purple-100 text-purple-800 font-bold px-1.5 py-0.2 rounded-full border border-purple-200">
+              <span className="text-[10px] bg-brand-soft text-brand-strong font-bold px-1.5 py-0.2 rounded-full border border-brand">
                 {registrosCopiloto.length}
               </span>
             </button>
@@ -1174,20 +1174,20 @@ export default function ConversaPage() {
                ========================================== */
             <div className="space-y-4">
               {/* BLOCO DO RESUMO DO COPILOTO IA (ETAPA 6) */}
-              <div className="bg-gradient-to-br from-purple-50/80 via-white to-pink-50/60 p-4 rounded-xl border border-purple-200/80 shadow-2xs space-y-2.5">
+              <div className="bg-gradient-to-br from-brand-soft/80 via-white to-brand-soft/60 p-4 rounded-xl border border-brand/80 shadow-2xs space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 font-bold text-xs text-purple-950">
-                    <Sparkles size={14} className="text-purple-600" />
+                  <div className="flex items-center gap-1.5 font-bold text-xs text-brand-strong">
+                    <Sparkles size={14} className="text-brand-strong" />
                     <span>Resumo da Conversa com IA</span>
                   </div>
                   <button
                     type="button"
                     onClick={handleResumirConversa}
                     disabled={resumindo}
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-pink-700 hover:text-pink-900 hover:bg-pink-100/60 px-2 py-0.5 rounded transition disabled:opacity-50"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-strong hover:text-brand-strong hover:bg-brand-soft/60 px-2 py-0.5 rounded transition disabled:opacity-50"
                   >
                     {resumindo ? (
-                      <Loader2 size={11} className="animate-spin text-pink-600" />
+                      <Loader2 size={11} className="animate-spin text-brand-strong" />
                     ) : (
                       <RefreshCw size={11} />
                     )}
@@ -1196,24 +1196,24 @@ export default function ConversaPage() {
                 </div>
 
                 {resumindo ? (
-                  <div className="p-4 bg-white/70 rounded-lg border border-purple-100 flex items-center justify-center gap-2 text-xs text-purple-700">
-                    <Loader2 size={16} className="animate-spin text-purple-600" />
+                  <div className="p-4 bg-white/70 rounded-lg border border-brand flex items-center justify-center gap-2 text-xs text-brand-strong">
+                    <Loader2 size={16} className="animate-spin text-brand-strong" />
                     <span>
                       Lendo histórico e sintetizando quem é o cliente, pedido e pendências...
                     </span>
                   </div>
                 ) : resumoTexto ? (
-                  <div className="p-3 bg-white/90 rounded-lg border border-purple-100 text-xs text-slate-800 leading-relaxed whitespace-pre-wrap">
+                  <div className="p-3 bg-white/90 rounded-lg border border-brand text-xs text-foreground leading-relaxed whitespace-pre-wrap">
                     {resumoTexto}
                   </div>
                 ) : (
-                  <div className="p-3 bg-white/60 rounded-lg border border-dashed border-purple-200 text-center text-xs text-slate-500">
-                    <FileText size={16} className="mx-auto mb-1 text-purple-400" />
+                  <div className="p-3 bg-white/60 rounded-lg border border-dashed border-brand text-center text-xs text-muted-foreground">
+                    <FileText size={16} className="mx-auto mb-1 text-brand-strong" />
                     <p>Nenhum resumo gerado ainda para esta conversa.</p>
                     <button
                       type="button"
                       onClick={handleResumirConversa}
-                      className="mt-2 inline-flex items-center gap-1 px-2.5 py-1 bg-purple-600 hover:bg-purple-700 text-white rounded-md text-[11px] font-bold transition shadow-2xs"
+                      className="mt-2 inline-flex items-center gap-1 px-2.5 py-1 bg-brand hover:bg-brand text-white rounded-md text-[11px] font-bold transition shadow-2xs"
                     >
                       <Sparkles size={12} />
                       <span>Gerar resumo agora</span>
@@ -1222,10 +1222,10 @@ export default function ConversaPage() {
                 )}
 
                 {resumoData && (
-                  <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1 border-t border-purple-100/60">
+                  <div className="flex items-center justify-between text-[10px] text-muted-foreground pt-1 border-t border-brand/60">
                     <span>
                       Solicitado por:{' '}
-                      <strong className="text-slate-600">{resumoAutorNome || 'Atendente'}</strong>
+                      <strong className="text-foreground">{resumoAutorNome || 'Atendente'}</strong>
                     </span>
                     <time title={new Date(resumoData).toLocaleString('pt-BR')}>
                       {formatCompact(resumoData)}
@@ -1235,51 +1235,51 @@ export default function ConversaPage() {
               </div>
 
               {/* CARTÃO DE RESUMO DO CLIENTE */}
-              <div className="bg-gradient-to-br from-pink-50/70 via-white to-purple-50/50 p-4 rounded-xl border border-pink-100 shadow-2xs">
+              <div className="bg-gradient-to-br from-brand-soft/70 via-white to-brand-soft/50 p-4 rounded-xl border border-brand shadow-2xs">
                 <div className="flex items-start gap-3">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 text-white flex items-center justify-center font-bold text-lg shadow-xs shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-brand to-brand text-white flex items-center justify-center font-bold text-lg shadow-xs shrink-0">
                     {conversa.cliente_nome ? conversa.cliente_nome[0] : 'C'}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-bold text-slate-900 text-base leading-tight truncate">
+                    <h3 className="font-bold text-foreground text-base leading-tight truncate">
                       {conversa.cliente_nome}
                     </h3>
-                    <div className="flex items-center gap-1 text-pink-700 text-xs font-semibold mt-0.5">
+                    <div className="flex items-center gap-1 text-brand-strong text-xs font-semibold mt-0.5">
                       <Instagram size={13} />
                       <span className="truncate">{conversa.cliente_usuario}</span>
                     </div>
                     {cliente?.ig_id && (
-                      <p className="text-[10px] text-slate-400 font-mono mt-0.5">
+                      <p className="text-[10px] text-muted-foreground font-mono mt-0.5">
                         ID: {cliente.ig_id}
                       </p>
                     )}
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-pink-100 text-xs">
-                  <div className="bg-white/80 p-2.5 rounded-lg border border-slate-100">
-                    <span className="text-[10.5px] text-slate-500 flex items-center gap-1 font-medium">
-                      <History size={12} className="text-pink-600" />
+                <div className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-brand text-xs">
+                  <div className="bg-white/80 p-2.5 rounded-lg border border-border">
+                    <span className="text-[10.5px] text-muted-foreground flex items-center gap-1 font-medium">
+                      <History size={12} className="text-brand-strong" />
                       Atendimentos
                     </span>
-                    <strong className="text-sm text-slate-900 font-bold block mt-0.5">
+                    <strong className="text-sm text-foreground font-bold block mt-0.5">
                       {ordinalStr}
                     </strong>
-                    <small className="text-[10px] text-slate-500">
+                    <small className="text-[10px] text-muted-foreground">
                       {totalConversasCliente}{' '}
                       {totalConversasCliente === 1 ? 'conversa no total' : 'conversas no total'}
                     </small>
                   </div>
 
-                  <div className="bg-white/80 p-2.5 rounded-lg border border-slate-100">
-                    <span className="text-[10.5px] text-slate-500 flex items-center gap-1 font-medium">
-                      <Calendar size={12} className="text-purple-600" />
+                  <div className="bg-white/80 p-2.5 rounded-lg border border-border">
+                    <span className="text-[10.5px] text-muted-foreground flex items-center gap-1 font-medium">
+                      <Calendar size={12} className="text-brand-strong" />
                       Cliente desde
                     </span>
-                    <strong className="text-sm text-slate-900 font-bold block mt-0.5">
+                    <strong className="text-sm text-foreground font-bold block mt-0.5">
                       {formatMonthYear(dataDesdeQuando)}
                     </strong>
-                    <small className="text-[10px] text-slate-500">
+                    <small className="text-[10px] text-muted-foreground">
                       {formatFullDate(dataDesdeQuando)}
                     </small>
                   </div>
@@ -1289,18 +1289,18 @@ export default function ConversaPage() {
               {/* LISTA DAS CONVERSAS ANTERIORES DO CLIENTE */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                    <History size={13} className="text-slate-500" />
+                  <h4 className="text-xs font-bold text-foreground uppercase tracking-wider flex items-center gap-1.5">
+                    <History size={13} className="text-muted-foreground" />
                     Conversas Anteriores ({conversasAnteriores.length})
                   </h4>
-                  <span className="text-[10px] text-slate-400">Apenas deste cliente</span>
+                  <span className="text-[10px] text-muted-foreground">Apenas deste cliente</span>
                 </div>
 
                 {conversasAnteriores.length === 0 ? (
-                  <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 text-center text-xs text-slate-500">
-                    <MessageSquare size={20} className="mx-auto mb-1 text-slate-400" />
+                  <div className="p-4 bg-muted rounded-xl border border-border text-center text-xs text-muted-foreground">
+                    <MessageSquare size={20} className="mx-auto mb-1 text-muted-foreground" />
                     <strong>Nenhuma conversa anterior.</strong>
-                    <p className="text-[11px] text-slate-400 mt-0.5">
+                    <p className="text-[11px] text-muted-foreground mt-0.5">
                       Este é o primeiro atendimento registrado para {conversa.cliente_nome}.
                     </p>
                   </div>
@@ -1314,20 +1314,20 @@ export default function ConversaPage() {
                             state: { fromConversaId: originConversaId || conversa.id },
                           })
                         }
-                        className="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-pink-300 hover:bg-pink-50/30 bg-white transition-all group shadow-2xs"
+                        className="w-full text-left p-3 rounded-xl border border-border hover:border-brand hover:bg-brand-soft/30 bg-white transition-all group shadow-2xs"
                       >
                         <div className="flex items-center justify-between gap-2 mb-1">
                           <span className={`status-badge status-${anterior.situacao}`}>
                             {statusLabel(anterior.situacao)}
                           </span>
-                          <time className="text-[10.5px] text-slate-500 group-hover:text-pink-700">
+                          <time className="text-[10.5px] text-muted-foreground group-hover:text-brand-strong">
                             {formatCompact(anterior.ultima_mensagem_data)}
                           </time>
                         </div>
-                        <p className="text-xs font-semibold text-slate-800 group-hover:text-pink-900 truncate">
+                        <p className="text-xs font-semibold text-foreground group-hover:text-brand-strong truncate">
                           Atendimento finalizado
                         </p>
-                        <span className="text-[11px] text-pink-600 group-hover:underline inline-flex items-center gap-1 mt-1 font-medium">
+                        <span className="text-[11px] text-brand-strong group-hover:underline inline-flex items-center gap-1 mt-1 font-medium">
                           Ver este histórico completo →
                         </span>
                       </button>
@@ -1344,11 +1344,11 @@ export default function ConversaPage() {
                ========================================== */
             <div className="space-y-4">
               {/* AVISO DE SEGURANÇA E PRIVACIDADE DAS NOTAS */}
-              <div className="p-3 bg-amber-50/80 border border-amber-200 rounded-xl text-xs text-amber-950 flex items-start gap-2.5">
-                <Lock size={15} className="text-amber-700 shrink-0 mt-0.5" />
+              <div className="p-3 bg-warning-soft/80 border border-warning rounded-xl text-xs text-warning flex items-start gap-2.5">
+                <Lock size={15} className="text-warning shrink-0 mt-0.5" />
                 <div className="leading-snug">
                   <strong className="block font-bold">Uso exclusivo da equipe</strong>
-                  <p className="text-amber-800 text-[11px] mt-0.5">
+                  <p className="text-warning text-[11px] mt-0.5">
                     Notas internas NUNCA são enviadas ao cliente e nunca aparecem fora da equipe.
                     Elas ficam visíveis em qualquer conversa deste cliente.
                   </p>
@@ -1358,9 +1358,9 @@ export default function ConversaPage() {
               {/* FORMULÁRIO DE NOVA NOTA INTERNA */}
               <form
                 onSubmit={handleCriarNota}
-                className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs space-y-2"
+                className="bg-white p-3 rounded-xl border border-border shadow-2xs space-y-2"
               >
-                <label className="block text-xs font-bold text-slate-800">
+                <label className="block text-xs font-bold text-foreground">
                   Registrar observação sobre {conversa.cliente_nome}:
                 </label>
                 <textarea
@@ -1368,14 +1368,14 @@ export default function ConversaPage() {
                   onChange={(e) => setNovaNotaTexto(e.target.value)}
                   placeholder="Ex.: cliente VIP, prefere resposta curta, já comprou 2 vezes..."
                   rows={3}
-                  className="w-full text-xs p-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-pink-500/20 focus:border-pink-500 resize-none text-slate-800 placeholder:text-slate-400"
+                  className="w-full text-xs p-2.5 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand resize-none text-foreground placeholder:text-muted-foreground"
                   disabled={salvandoNota}
                 />
                 <div className="flex justify-end">
                   <button
                     type="submit"
                     disabled={salvandoNota || !novaNotaTexto.trim()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-semibold disabled:opacity-50 transition-colors shadow-2xs"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-foreground hover:bg-foreground text-white rounded-lg text-xs font-semibold disabled:opacity-50 transition-colors shadow-2xs"
                   >
                     {salvandoNota ? (
                       <Loader2 size={13} className="animate-spin" />
@@ -1389,16 +1389,16 @@ export default function ConversaPage() {
 
               {/* LISTA DE NOTAS EXISTENTES */}
               <div className="space-y-2.5">
-                <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                  <Users size={13} className="text-slate-500" />
+                <h4 className="text-xs font-bold text-foreground uppercase tracking-wider flex items-center gap-1.5">
+                  <Users size={13} className="text-muted-foreground" />
                   Notas da Equipe ({notas.length})
                 </h4>
 
                 {notas.length === 0 ? (
-                  <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 text-center text-xs text-slate-500">
-                    <Lock size={18} className="mx-auto mb-1 text-slate-400" />
+                  <div className="p-4 bg-muted rounded-xl border border-border text-center text-xs text-muted-foreground">
+                    <Lock size={18} className="mx-auto mb-1 text-muted-foreground" />
                     <strong>Nenhuma nota interna ainda.</strong>
-                    <p className="text-[11px] text-slate-400 mt-0.5">
+                    <p className="text-[11px] text-muted-foreground mt-0.5">
                       Registre observações da equipe para orientar os próximos atendimentos.
                     </p>
                   </div>
@@ -1408,14 +1408,14 @@ export default function ConversaPage() {
                     return (
                       <div
                         key={nota.id}
-                        className="p-3 bg-amber-50/30 rounded-xl border border-amber-200/70 hover:border-amber-300 transition-colors shadow-2xs"
+                        className="p-3 bg-warning-soft/30 rounded-xl border border-warning/70 hover:border-warning transition-colors shadow-2xs"
                       >
-                        <p className="text-xs text-slate-800 leading-relaxed font-normal whitespace-pre-wrap">
+                        <p className="text-xs text-foreground leading-relaxed font-normal whitespace-pre-wrap">
                           {nota.texto}
                         </p>
-                        <div className="mt-2 pt-2 border-t border-amber-100 flex items-center justify-between text-[10.5px] text-slate-500">
-                          <span className="font-semibold text-slate-700 flex items-center gap-1">
-                            <User size={11} className="text-pink-600" />
+                        <div className="mt-2 pt-2 border-t border-warning flex items-center justify-between text-[10.5px] text-muted-foreground">
+                          <span className="font-semibold text-foreground flex items-center gap-1">
+                            <User size={11} className="text-brand-strong" />
                             {nomeAutor}
                           </span>
                           <time title={new Date(nota.data).toLocaleString('pt-BR')}>
@@ -1435,11 +1435,11 @@ export default function ConversaPage() {
                ABA 3: AUDITORIA DO COPILOTO IA
                ========================================== */
             <div className="space-y-4">
-              <div className="p-3 bg-purple-50/80 border border-purple-200 rounded-xl text-xs text-purple-950 flex items-start gap-2.5">
-                <Bot size={15} className="text-purple-700 shrink-0 mt-0.5" />
+              <div className="p-3 bg-brand-soft/80 border border-brand rounded-xl text-xs text-brand-strong flex items-start gap-2.5">
+                <Bot size={15} className="text-brand-strong shrink-0 mt-0.5" />
                 <div className="leading-snug">
                   <strong className="block font-bold">Registro de Auditoria de IA</strong>
-                  <p className="text-purple-800 text-[11px] mt-0.5">
+                  <p className="text-brand-strong text-[11px] mt-0.5">
                     Cada resumo e cada sugestão de resposta gerados pelo copiloto ficam registrados
                     com data e quem pediu para fins de conformidade e auditoria interna.
                   </p>
@@ -1447,16 +1447,16 @@ export default function ConversaPage() {
               </div>
 
               <div className="space-y-2.5">
-                <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                  <History size={13} className="text-slate-500" />
+                <h4 className="text-xs font-bold text-foreground uppercase tracking-wider flex items-center gap-1.5">
+                  <History size={13} className="text-muted-foreground" />
                   Histórico de Solicitações ({registrosCopiloto.length})
                 </h4>
 
                 {registrosCopiloto.length === 0 ? (
-                  <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 text-center text-xs text-slate-500">
-                    <Bot size={18} className="mx-auto mb-1 text-slate-400" />
+                  <div className="p-4 bg-muted rounded-xl border border-border text-center text-xs text-muted-foreground">
+                    <Bot size={18} className="mx-auto mb-1 text-muted-foreground" />
                     <strong>Nenhum registro de IA ainda.</strong>
-                    <p className="text-[11px] text-slate-400 mt-0.5">
+                    <p className="text-[11px] text-muted-foreground mt-0.5">
                       Use os botões "Resumir conversa" ou "Sugerir resposta" para acionar o
                       copiloto.
                     </p>
@@ -1465,33 +1465,33 @@ export default function ConversaPage() {
                   registrosCopiloto.map((reg) => (
                     <div
                       key={reg.id}
-                      className="p-3 bg-white rounded-xl border border-slate-200 hover:border-purple-200 transition-colors shadow-2xs space-y-1.5"
+                      className="p-3 bg-white rounded-xl border border-border hover:border-brand transition-colors shadow-2xs space-y-1.5"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span
                           className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide ${
                             reg.tipo === 'resumo'
-                              ? 'bg-purple-100 text-purple-800'
-                              : 'bg-pink-100 text-pink-800'
+                              ? 'bg-brand-soft text-brand-strong'
+                              : 'bg-brand-soft text-brand-strong'
                           }`}
                         >
                           {reg.tipo === 'resumo' ? <FileText size={10} /> : <Sparkles size={10} />}
                           {reg.tipo === 'resumo' ? 'Resumo' : 'Sugestão'}
                         </span>
-                        <time className="text-[10.5px] text-slate-400">
+                        <time className="text-[10.5px] text-muted-foreground">
                           {formatCompact(reg.data || reg.created)}
                         </time>
                       </div>
 
-                      <p className="text-xs text-slate-700 leading-relaxed font-mono whitespace-pre-wrap bg-slate-50 p-2 rounded border border-slate-100">
+                      <p className="text-xs text-foreground leading-relaxed font-mono whitespace-pre-wrap bg-muted p-2 rounded border border-border">
                         {reg.conteudo}
                       </p>
 
-                      <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1 border-t border-slate-100">
+                      <div className="flex items-center justify-between text-[10px] text-muted-foreground pt-1 border-t border-border">
                         <span className="flex items-center gap-1">
                           <User size={10} />
                           Solicitado por:{' '}
-                          <strong className="text-slate-600">
+                          <strong className="text-foreground">
                             {reg.autor_nome || 'Atendente'}
                           </strong>
                         </span>
