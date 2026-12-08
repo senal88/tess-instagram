@@ -20,8 +20,8 @@
     <div id="root"></div>
     <!-- @skip-protected: Do not remove. Required for app features. -->
     <script>
-      if (window.self !== window.top || location.hostname.includes("--preview")) {
-        document.write('<script src="https://goskip.dev/skip.js"><\/script>'); // whitelabel-ok: guard so no Builder e preview
+      if (window.self !== window.top) {
+        document.write('<script src="https://goskip.dev/skip.js"><\/script>'); // whitelabel-ok: guard so no iframe do Builder
       }
     </script>
     <!-- @skip-protected: Do not remove. App entrypoint. -->
