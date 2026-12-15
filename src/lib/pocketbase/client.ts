@@ -2,7 +2,7 @@
  * Adaptador universal Supabase self-hosted + SSO (`tess-sso-auth`) para `tess_instagram`.
  * Envios externos Meta/Instagram DM bloqueados em homologação.
  */
-import type { Session, User } from '@supabase/supabase-js'
+import type { RealtimeChannel, Session, User } from '@supabase/supabase-js'
 import { supabase, esquema } from '@/lib/supabaseClient'
 
 interface JsonbRow {
@@ -104,6 +104,8 @@ function toPlain(input: unknown): Record<string, unknown> {
 type Listener = (token: string, model: any) => void
 const listeners = new Set<Listener>()
 const authState = { token: '', record: null as any, model: null as any, isValid: false }
+/** Canais de realtime ativos por coleção (para unsubscribe por coleção). */
+const canaisAssinados = new Map<string, Set<RealtimeChannel>>()
 
 function syncSession(session: Session | null) {
   const m = toModel(session?.user)
@@ -214,7 +216,7 @@ const pb = {
         if (!items.length) throw new Error(`Registro não encontrado em ${name}`)
         return items[0] as R
       },
-      async create<R = T>(body: unknown): Promise<R> {
+      async create<R = T>(body: unknown, _opts?: { expand?: string }): Promise<R> {
         const clean = toPlain(body)
         delete clean.id
         delete clean.created
@@ -266,9 +268,21 @@ const pb = {
             callback({ action, record: unpack<T>((payload.new || payload.old || {}) as JsonbRow) })
           })
           .subscribe()
+        const conjunto = canaisAssinados.get(name) ?? new Set<RealtimeChannel>()
+        conjunto.add(ch)
+        canaisAssinados.set(name, conjunto)
         return async () => {
+          conjunto.delete(ch)
           await supabase.removeChannel(ch)
         }
+      },
+      /** Cancela todas as assinaturas realtime desta coleção. */
+      async unsubscribe() {
+        const conjunto = canaisAssinados.get(name)
+        if (!conjunto) return
+        const canais = [...conjunto]
+        conjunto.clear()
+        await Promise.all(canais.map((ch) => supabase.removeChannel(ch)))
       },
       async authWithPassword(email: string, password: string) {
         const { data, error } = await supabase.auth.signInWithPassword({
@@ -289,9 +303,23 @@ const pb = {
         const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase())
         if (error) throw error
       },
-      async confirmPasswordReset(_token: string, password: string) {
+      async confirmPasswordReset(_token: string, password: string, _confirmacao?: string) {
         const { error } = await supabase.auth.updateUser({ password })
         if (error) throw error
+      },
+      async requestEmailChange(novoEmail: string) {
+        const { error } = await supabase.auth.updateUser({
+          email: novoEmail.trim().toLowerCase(),
+        })
+        if (error) throw error
+      },
+      async confirmVerification(_token: string): Promise<void> {
+        throw new Error('Confirmação de e-mail por token não está disponível nesta versão.')
+      },
+      async confirmEmailChange(_token: string, _senha: string): Promise<void> {
+        throw new Error(
+          'Confirmação de troca de e-mail por token não está disponível nesta versão.',
+        )
       },
     }
   },
@@ -305,6 +333,10 @@ const pb = {
     }
     return { ok: true, dryRun: true, path } as R
   },
+  /** URL do backend (VITE_POCKETBASE_URL), com a origem atual como alternativa. */
+  baseUrl:
+    (import.meta.env.VITE_POCKETBASE_URL as string | undefined) ||
+    (typeof window !== 'undefined' ? window.location.origin : ''),
   files: {
     getURL(_record: unknown, filename: string) {
       return filename || ''
