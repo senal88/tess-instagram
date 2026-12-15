@@ -55,9 +55,9 @@ routerAdd('GET', '/backend/v1/meta/webhook', (e) => {
 })
 
 routerAdd('POST', '/backend/v1/meta/webhook', (e) => {
-  const reqInfo = e.requestInfo()
-  const headers = reqInfo.headers || {}
-  const body = reqInfo.body || {}
+  // Corpo BRUTO (bytes exatos enviados pela Meta): a assinatura é calculada sobre ele, nunca sobre o JSON re-serializado
+  const rawBody = toString(e.request.body)
+  const headers = e.requestInfo().headers || {}
   const nowIso = new Date().toISOString()
 
   // 1. Obter conexão ativa da Meta
@@ -72,8 +72,10 @@ routerAdd('POST', '/backend/v1/meta/webhook', (e) => {
   const appSecret = conexaoRecord ? conexaoRecord.getString('app_secret') : ''
   const accessToken = conexaoRecord ? conexaoRecord.getString('access_token') : ''
 
-  // 2. Validação da assinatura X-Hub-Signature-256 (se app_secret configurado e assinatura enviada)
+  // 2. Validação OBRIGATÓRIA da assinatura X-Hub-Signature-256: HMAC-SHA256 com o app secret sobre o corpo BRUTO.
+  // Sem app secret, sem assinatura ou com assinatura inválida, a requisição é recusada imediatamente.
   const xHubSignature =
+    e.request.header.get('X-Hub-Signature-256') ||
     headers['x-hub-signature-256'] ||
     headers['X-Hub-Signature-256'] ||
     headers['x_hub_signature_256'] ||
@@ -86,36 +88,44 @@ routerAdd('POST', '/backend/v1/meta/webhook', (e) => {
     return e.json(500, { error: 'Coleção avisos_webhook não encontrada.' })
   }
 
-  // Se temos app_secret configurado e o cabeçalho X-Hub-Signature-256 foi enviado, validar HMAC-SHA256
-  // Nota: reqInfo.body é o objeto parsed; $security.hs256 assina strings com a chave
-  // Se a assinatura for explicitamente inválida:
-  if (appSecret && xHubSignature) {
-    try {
-      const rawBodyStr = JSON.stringify(body)
-      const expectedHash = $security.hs256(rawBodyStr, appSecret)
-      const expectedHeader = 'sha256=' + expectedHash
-      // Se a assinatura não confere:
-      if (xHubSignature !== expectedHeader && xHubSignature !== expectedHash) {
-        // Registra aviso rejeitado
-        const rec = new Record(avisosCol)
-        rec.set('identificador_evento', 'sig_reject_' + $security.randomString(28))
-        rec.set('tipo_evento', 'outro')
-        rec.set('situacao', 'rejeitado')
-        rec.set('motivo_rejeicao', 'Assinatura X-Hub-Signature-256 inválida.')
-        rec.set('data_recebimento', nowIso)
-        rec.set('payload', {
-          headers: { 'x-hub-signature-256': xHubSignature ? '[PRESENTE]' : '' },
-          body: body,
-        })
-        try {
-          $app.save(rec)
-        } catch (_) {}
-
-        return e.json(403, { error: 'Assinatura do webhook inválida.' })
-      }
-    } catch (_) {
-      // Falha ao computar hmac não deve derrubar requisições legítimas se JSON variar
+  let motivoRejeicao = ''
+  if (!appSecret) {
+    motivoRejeicao = 'App secret da Meta não configurado: assinatura não pode ser validada.'
+  } else if (!xHubSignature) {
+    motivoRejeicao = 'Assinatura X-Hub-Signature-256 ausente.'
+  } else {
+    const assinaturaCalculada = $security.hs256(rawBody, appSecret)
+    const assinaturaRecebida =
+      xHubSignature.indexOf('sha256=') === 0 ? xHubSignature.slice(7) : xHubSignature
+    if (assinaturaRecebida !== assinaturaCalculada) {
+      motivoRejeicao = 'Assinatura X-Hub-Signature-256 inválida.'
     }
+  }
+
+  if (motivoRejeicao) {
+    try {
+      const rec = new Record(avisosCol)
+      rec.set('identificador_evento', 'sig_reject_' + $security.randomString(28))
+      rec.set('tipo_evento', 'outro')
+      rec.set('situacao', 'rejeitado')
+      rec.set('motivo_rejeicao', motivoRejeicao)
+      rec.set('data_recebimento', nowIso)
+      rec.set('payload', {
+        headers: { 'x-hub-signature-256': xHubSignature ? '[PRESENTE]' : '' },
+        tamanho_corpo: rawBody.length,
+      })
+      $app.save(rec)
+    } catch (_) {}
+
+    return e.json(403, { error: 'Assinatura do webhook inválida ou ausente.' })
+  }
+
+  // Corpo já autenticado: só agora é convertido em objeto
+  let body = {}
+  try {
+    body = JSON.parse(rawBody) || {}
+  } catch (_) {
+    return e.json(400, { error: 'Corpo da requisição inválido.' })
   }
 
   // 3. Identificar se o payload é um evento da Meta

@@ -8,7 +8,7 @@ prompts: `glob_00_skip_new/apps/tess-instagram/`. Ciclo do app: `make app SLUG=t
 ## Paths
 
 COMMIT_ROOT=~/Projects/adapta_plataforma/proj_00_tess_instagram
-NO_COMMIT_ROOT=~/Projects/adapta_plataforma/proj_00_tess_instagram__local
+NO_COMMIT_ROOT=~/Projects/adapta_plataforma/proj_00_tess_instagram\_\_local
 
 ## Regras para agentes IA
 

@@ -27,36 +27,68 @@ function toModel(u: User | null | undefined) {
     updated: u.updated_at || new Date().toISOString(),
   }
 }
-function sortItems<T>(rows: T[], sortSpec?: string): T[] {
-  if (!sortSpec) return rows
-  const fields = sortSpec
+const COLUNAS = 'id,data,created,updated'
+const NOME_CAMPO = /^[a-zA-Z0-9_]+$/
+
+/** Coluna usada na consulta: id/created/updated são colunas; os demais campos ficam dentro de `data` (jsonb). */
+function colunaDoCampo(campo: string): string {
+  if (!NOME_CAMPO.test(campo)) throw new Error(`Campo inválido na consulta: ${campo}`)
+  return campo === 'id' || campo === 'created' || campo === 'updated' ? campo : `data->>${campo}`
+}
+
+/** Valor entre aspas para a sintaxe de condições do PostgREST. */
+function citar(valor: string): string {
+  return '"' + valor.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"'
+}
+
+interface TermoFiltro {
+  campo: string
+  valor: string
+}
+// Um termo: campo = "valor" (ou 'valor'), unidos por || (OR). Qualquer outra sintaxe é recusada.
+const TERMO_FILTRO =
+  /\s*([a-zA-Z0-9_]+)\s*=\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)')\s*(\|\||$)/y
+
+function lerFiltro(filter?: string): TermoFiltro[] {
+  const texto = (filter || '').trim()
+  if (!texto) return []
+  const termos: TermoFiltro[] = []
+  let pos = 0
+  while (pos < texto.length) {
+    TERMO_FILTRO.lastIndex = pos
+    const m = TERMO_FILTRO.exec(texto)
+    if (!m) throw new Error(`Filtro não suportado: ${texto}`)
+    const bruto = m[2] !== undefined ? m[2] : m[3]
+    termos.push({ campo: m[1], valor: bruto.replace(/\\(.)/g, '$1') })
+    pos = TERMO_FILTRO.lastIndex
+    if (m[4] === '') break
+  }
+  return termos
+}
+
+/** Aplica o filtro na própria consulta ao banco (não no navegador). */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function aplicarFiltro(q: any, filter?: string): any {
+  const termos = lerFiltro(filter)
+  if (termos.length === 0) return q
+  if (termos.length === 1) return q.eq(colunaDoCampo(termos[0].campo), termos[0].valor)
+  return q.or(termos.map((t) => `${colunaDoCampo(t.campo)}.eq.${citar(t.valor)}`).join(','))
+}
+
+/** Aplica a ordenação na consulta ao banco; "-campo" é decrescente. Nulos ficam no mesmo lugar de antes. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function aplicarOrdenacao(q: any, sort?: string): any {
+  if (!sort) return q
+  const campos = sort
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean)
-  if (!fields.length) return rows
-  return [...rows].sort((a, b) => {
-    for (const raw of fields) {
-      const desc = raw.startsWith('-')
-      const key = desc ? raw.slice(1) : raw
-      const va = (a as Record<string, unknown>)[key]
-      const vb = (b as Record<string, unknown>)[key]
-      if (va === vb) continue
-      if (va == null) return desc ? 1 : -1
-      if (vb == null) return desc ? -1 : 1
-      const cmp =
-        typeof va === 'number' && typeof vb === 'number'
-          ? va - vb
-          : String(va).localeCompare(String(vb), 'pt-BR', { numeric: true })
-      if (cmp !== 0) return desc ? -cmp : cmp
-    }
-    return 0
-  })
-}
-function applySimpleFilter<T>(rows: T[], filter?: string): T[] {
-  if (!filter || !filter.trim()) return rows
-  const eq = /^([a-zA-Z0-9_]+)\s*=\s*["']([^"']*)["']$/.exec(filter.trim())
-  if (eq) return rows.filter((r) => String((r as Record<string, unknown>)[eq[1]] ?? '') === eq[2])
-  return rows
+  for (const bruto of campos) {
+    const desc = bruto.startsWith('-')
+    const campo = desc ? bruto.slice(1) : bruto
+    q = q.order(colunaDoCampo(campo), { ascending: !desc, nullsFirst: !desc })
+  }
+  return q
 }
 function toPlain(input: unknown): Record<string, unknown> {
   if (input instanceof FormData) {
@@ -136,29 +168,33 @@ const pb = {
         filter?: string
         expand?: string
       }): Promise<R[]> {
-        const { data, error } = await supabase.from(name).select('id,data,created,updated')
-        if (error) throw error
-        return sortItems(
-          applySimpleFilter(
-            ((data ?? []) as JsonbRow[]).map((r) => unpack<R>(r)),
-            opts?.filter,
-          ),
+        const consulta = aplicarOrdenacao(
+          aplicarFiltro(supabase.from(name).select(COLUNAS), opts?.filter),
           opts?.sort,
         )
+        const { data, error } = await consulta
+        if (error) throw error
+        return ((data ?? []) as JsonbRow[]).map((r) => unpack<R>(r))
       },
       async getList<R = T>(
         page = 1,
         perPage = 30,
         opts?: { sort?: string; filter?: string; expand?: string },
       ) {
-        const all = await this.getFullList<R>(opts)
-        const start = Math.max(0, (page - 1) * perPage)
+        const inicio = Math.max(0, (page - 1) * perPage)
+        const consulta = aplicarOrdenacao(
+          aplicarFiltro(supabase.from(name).select(COLUNAS, { count: 'exact' }), opts?.filter),
+          opts?.sort,
+        )
+        const { data, error, count } = await consulta.range(inicio, inicio + perPage - 1)
+        if (error) throw error
+        const total = count ?? 0
         return {
           page,
           perPage,
-          totalItems: all.length,
-          totalPages: Math.max(1, Math.ceil(all.length / perPage)),
-          items: all.slice(start, start + perPage),
+          totalItems: total,
+          totalPages: Math.max(1, Math.ceil(total / perPage)),
+          items: ((data ?? []) as JsonbRow[]).map((r) => unpack<R>(r)),
         }
       },
       async getOne<R = T>(id: string, _opts?: { expand?: string }): Promise<R> {
@@ -174,9 +210,9 @@ const pb = {
         filter: string,
         opts?: { sort?: string; expand?: string },
       ): Promise<R> {
-        const all = await this.getFullList<R>({ filter, sort: opts?.sort })
-        if (!all.length) throw new Error(`Registro não encontrado em ${name}`)
-        return all[0]
+        const { items } = await this.getList(1, 1, { filter, sort: opts?.sort })
+        if (!items.length) throw new Error(`Registro não encontrado em ${name}`)
+        return items[0] as R
       },
       async create<R = T>(body: unknown): Promise<R> {
         const clean = toPlain(body)
@@ -258,6 +294,10 @@ const pb = {
         if (error) throw error
       },
     }
+  },
+  /** Monta um filtro com valores escapados: pb.filter('campo = {:v}', { v: 'x' }) */
+  filter(raw: string, params: Record<string, unknown> = {}): string {
+    return raw.replace(/\{:(\w+)\}/g, (_, chave: string) => citar(String(params[chave] ?? '')))
   },
   async send<R = any>(path: string, _opts?: Record<string, unknown>): Promise<R> {
     if (/enviar|send|meta_oauth|meta_disconnect/i.test(path)) {
